@@ -390,9 +390,36 @@ async def csrf_protect(request: Request, call_next):
     return await call_next(request)
 
 
+
+def create_user(email: str, password: str, overwrite: bool = False) -> None:
+    init_db()
+    db = SessionLocal()
+    try:
+        existing = db.query(User).filter_by(email=email).first()
+        if existing and not overwrite:
+            return
+        hashed = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+        if existing:
+            existing.password_hash = hashed
+            existing.must_change_password = False
+        else:
+            db.add(User(email=email, password_hash=hashed, must_change_password=False))
+        db.commit()
+    finally:
+        db.close()
+
+
 @app.on_event("startup")
 def on_startup() -> None:
     init_db()
+    if IS_PRODUCTION:
+        seed_email = os.environ.get("LUDATAM_ADMIN_EMAIL")
+        seed_password = os.environ.get("LUDATAM_ADMIN_PASSWORD")
+    else:
+        seed_email = os.environ.get("LUDATAM_ADMIN_EMAIL", "prueba@gmail.com")
+        seed_password = os.environ.get("LUDATAM_ADMIN_PASSWORD", "12345678")
+    if seed_email and seed_password:
+        create_user(seed_email, seed_password, overwrite=False)
     threading.Thread(target=retry_pending_syncs, daemon=True).start()
 
 
