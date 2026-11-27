@@ -1,0 +1,446 @@
+# Decap CMS - configuración local de LUDATAM
+# Backend proxy local: lee y escribe archivos en disco mediante `npx decap-server`.
+# No interviene ningún repositorio remoto ni servicio externo.
+
+backend:
+  name: git-gateway
+  branch: main
+
+# El panel se autentica en el gateway local antes de usar el proxy de Decap.
+local_backend:
+  url: http://127.0.0.1:8000/admin/api/v1
+  allowed_hosts:
+    - 127.0.0.1
+    - localhost
+
+# Backend alojado: Decap Turbo (turbo-github). No requiere gateway ni decap-server locales.
+# PENDIENTE: reemplazar turbo_site_id por el UUID real del sitio creado en Decap Turbo.
+
+# Interfaz del panel administrativo en español.
+locale: es
+
+# Las imágenes se guardan dentro de docs/ para que MkDocs las publique.
+media_folder: "docs/assets/images"
+public_folder: "/assets/images"
+
+collections:
+  # ==============================
+  # EDICIONES
+  # ==============================
+  - name: ediciones
+    label: Ediciones
+    label_singular: Edición
+    folder: content/ediciones
+    create: true
+    slug: "{{edition_id}}"
+    identifier_field: edition_id
+    extension: md
+    format: frontmatter
+    summary: "{{title}}"
+    fields:
+      - label: Identificador
+        name: edition_id
+        widget: string
+        required: true
+        pattern: ['^ed-[0-9]{4}$', 'Formato requerido: ed-2027']
+        hint: Clave estable y única de la edición. El panel rechaza identificadores repetidos; usá el siguiente año libre.
+      - { label: Título, name: title, widget: string, required: true }
+      - { label: Año, name: year, widget: number, required: true, min: 2025, max: 2100 }
+      - label: Fecha
+        name: date
+        widget: datetime
+        required: false
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        hint: Solo completar con una fecha oficial confirmada por una fuente verificable. Si aún no hay fecha oficial, dejar el campo vacío y el sitio mostrará "Por confirmar".
+      - { label: Descripción, name: description, widget: text }
+      - label: Estado
+        name: status
+        widget: select
+        required: true
+        options: [próxima, realizada, cancelada]
+      - label: Contenido provisional
+        name: provisional
+        widget: boolean
+        default: true
+        hint: Activar mientras la información no esté confirmada institucionalmente.
+      - label: Contenido de demostración
+        name: demo
+        widget: boolean
+        default: false
+        hint: Marcar cuando el registro sea una muestra para ilustrar el funcionamiento del sitio.
+      - label: Estado editorial
+        name: estado_editorial
+        widget: select
+        required: false
+        default: no_verificado
+        options:
+          - { label: Confirmado por fuente verificable, value: confirmado }
+          - { label: Histórico verificado, value: historico }
+          - { label: Pendiente de confirmación, value: pendiente }
+          - { label: No verificado (no se publica), value: no_verificado }
+        hint: >-
+          Confirmado/histórico: respaldado por una fuente oficial verificable.
+          Pendiente: aún no anunciado oficialmente (se publica sin datos inventados).
+          No verificado: no se publica en el sitio, salvo demostración académica explícita.
+      - { label: Fuente (nombre), name: fuente_nombre, widget: string, required: false, hint: "Nombre de la fuente oficial, por ejemplo: Noticia UNQ del 09/06/2025." }
+      - { label: Fuente (URL), name: fuente_url, widget: string, required: false, hint: "URL completa de la fuente verificable (https://…)." }
+      - { label: Fecha de verificación, name: fecha_verificacion, widget: datetime, required: false, hint: "Fecha en que el dato fue contrastado con la fuente." }
+      - { label: Observaciones editoriales, name: observaciones_editoriales, widget: text, required: false, hint: "Discrepancias, vacíos o decisiones de edición relacionadas con este registro." }
+      - { label: Cuerpo, name: body, widget: markdown, required: false }
+
+  # ==============================
+  # JUEGOS
+  # ==============================
+  - name: juegos
+    label: Juegos
+    label_singular: Juego
+    folder: content/juegos
+    create: true
+    slug: "{{game_id}}"
+    identifier_field: game_id
+    extension: md
+    format: frontmatter
+    summary: "{{title}}"
+    fields:
+      - label: Identificador
+        name: game_id
+        widget: string
+        required: true
+        pattern: ['^game-[0-9]{3}$', 'Formato requerido: game-001']
+        hint: Clave estable y única. El panel rechaza identificadores repetidos y evita archivos con sufijos como -1.
+      - { label: Título, name: title, widget: string, required: true }
+      - label: Edición
+        name: edition
+        widget: relation
+        collection: ediciones
+        value_field: edition_id
+        display_fields: [title]
+        search_fields: [title, year]
+        required: true
+      - { label: Categoría, name: category, widget: string, required: true, hint: "Tipo de juego: estrategia, mesa, rol, cooperativo, etc." }
+      - { label: Descripción, name: description, widget: text, required: true }
+      - { label: Reglas, name: rules, widget: text }
+      - label: Imagen
+        name: image
+        widget: image
+        required: false
+        hint: Imagen del juego (PNG, JPG o SVG). Opcional mientras no exista material oficial.
+      - { label: Equipo creador, name: creator, widget: string, required: false, hint: "Equipo o personas a cargo del juego." }
+      - { label: Institución o colectivo, name: institution, widget: string, required: false, hint: "Institución, colectivo u organización responsable." }
+      - label: Enlaces
+        name: links
+        widget: list
+        required: false
+        field:
+          label: Enlace
+          name: url
+          widget: string
+          hint: "URL completa (https://…)."
+        hint: Enlaces externos relacionados con el juego.
+      - { label: Contenido provisional, name: provisional, widget: boolean, default: true }
+      - label: Contenido de demostración
+        name: demo
+        widget: boolean
+        default: false
+        hint: Marcar cuando el registro sea una muestra para ilustrar el funcionamiento del sitio.
+      - label: Estado editorial
+        name: estado_editorial
+        widget: select
+        required: false
+        default: no_verificado
+        options:
+          - { label: Confirmado por fuente verificable, value: confirmado }
+          - { label: Histórico verificado, value: historico }
+          - { label: Pendiente de confirmación, value: pendiente }
+          - { label: No verificado (no se publica), value: no_verificado }
+        hint: >-
+          Confirmado/histórico: respaldado por una fuente oficial verificable.
+          Pendiente: aún no anunciado oficialmente (se publica sin datos inventados).
+          No verificado: no se publica en el sitio, salvo demostración académica explícita.
+      - { label: Fuente (nombre), name: fuente_nombre, widget: string, required: false, hint: "Nombre de la fuente oficial, por ejemplo: Noticia UNQ del 09/06/2025." }
+      - { label: Fuente (URL), name: fuente_url, widget: string, required: false, hint: "URL completa de la fuente verificable (https://…)." }
+      - { label: Fecha de verificación, name: fecha_verificacion, widget: datetime, required: false, hint: "Fecha en que el dato fue contrastado con la fuente." }
+      - { label: Observaciones editoriales, name: observaciones_editoriales, widget: text, required: false, hint: "Discrepancias, vacíos o decisiones de edición relacionadas con este registro." }
+      - { label: Cuerpo, name: body, widget: markdown, required: false }
+
+  # ==============================
+  # PARTICIPANTES
+  # ==============================
+  - name: participantes
+    label: Participantes
+    label_singular: Participante
+    folder: content/participantes
+    create: true
+    slug: "{{participant_id}}"
+    identifier_field: participant_id
+    extension: md
+    format: frontmatter
+    summary: "{{name}}"
+    fields:
+      - label: Identificador
+        name: participant_id
+        widget: string
+        required: true
+        pattern: ['^part-[0-9]{3}$', 'Formato requerido: part-001']
+        hint: Clave estable y única. El panel rechaza identificadores repetidos y evita archivos con sufijos como -1.
+      - { label: Nombre, name: name, widget: string, required: true }
+      - { label: País, name: country, widget: string, required: true }
+      - { label: Biografía, name: bio, widget: text }
+      - { label: Afiliación, name: affiliation, widget: string }
+      - label: Fotografía
+        name: photo
+        widget: image
+        required: false
+        hint: Fotografía de la persona (PNG, JPG o SVG). Opcional mientras no exista material oficial.
+      - { label: Contenido provisional, name: provisional, widget: boolean, default: true }
+      - label: Contenido de demostración
+        name: demo
+        widget: boolean
+        default: false
+        hint: Marcar cuando el registro sea una muestra para ilustrar el funcionamiento del sitio.
+      - label: Estado editorial
+        name: estado_editorial
+        widget: select
+        required: false
+        default: no_verificado
+        options:
+          - { label: Confirmado por fuente verificable, value: confirmado }
+          - { label: Histórico verificado, value: historico }
+          - { label: Pendiente de confirmación, value: pendiente }
+          - { label: No verificado (no se publica), value: no_verificado }
+        hint: >-
+          Confirmado/histórico: respaldado por una fuente oficial verificable.
+          Pendiente: aún no anunciado oficialmente (se publica sin datos inventados).
+          No verificado: no se publica en el sitio, salvo demostración académica explícita.
+      - { label: Fuente (nombre), name: fuente_nombre, widget: string, required: false, hint: "Nombre de la fuente oficial, por ejemplo: Noticia UNQ del 09/06/2025." }
+      - { label: Fuente (URL), name: fuente_url, widget: string, required: false, hint: "URL completa de la fuente verificable (https://…)." }
+      - { label: Fecha de verificación, name: fecha_verificacion, widget: datetime, required: false, hint: "Fecha en que el dato fue contrastado con la fuente." }
+      - { label: Observaciones editoriales, name: observaciones_editoriales, widget: text, required: false, hint: "Discrepancias, vacíos o decisiones de edición relacionadas con este registro." }
+      - { label: Cuerpo, name: body, widget: markdown, required: false }
+
+  # ==============================
+  # ACTIVIDADES
+  # ==============================
+  - name: actividades
+    label: Actividades
+    label_singular: Actividad
+    folder: content/actividades
+    create: true
+    slug: "{{activity_id}}"
+    identifier_field: activity_id
+    extension: md
+    format: frontmatter
+    summary: "{{title}}"
+    fields:
+      - label: Identificador
+        name: activity_id
+        widget: string
+        required: true
+        pattern: ['^act-[0-9]{3}$', 'Formato requerido: act-001']
+        hint: Clave estable y única. El panel rechaza identificadores repetidos y evita archivos con sufijos como -1.
+      - { label: Título, name: title, widget: string, required: true }
+      - label: Edición
+        name: edition
+        widget: relation
+        collection: ediciones
+        value_field: edition_id
+        display_fields: [title]
+        search_fields: [title, year]
+        required: true
+      - { label: Tipo, name: type, widget: string, required: true }
+      - { label: Duración, name: duration, widget: string, required: true }
+      - label: Participantes
+        name: participants
+        widget: relation
+        collection: participantes
+        value_field: participant_id
+        display_fields: [name]
+        search_fields: [name, country]
+        multiple: true
+        required: false
+      - { label: Descripción, name: description, widget: text, required: true }
+      - { label: Lugar, name: venue, widget: string }
+      - label: Fecha de programación
+        name: schedule_date
+        widget: datetime
+        required: false
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        hint: Fecha del día en el cronograma. Sin fecha, la actividad no aparece en la programación.
+      - label: Hora de inicio
+        name: start_time
+        widget: string
+        required: false
+        pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato requerido: HH:MM (24 h)']
+        hint: Hora local en formato 24 h, por ejemplo 09:30.
+      - label: Hora de finalización
+        name: end_time
+        widget: string
+        required: false
+        pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato requerido: HH:MM (24 h)']
+        hint: Hora local en formato 24 h, por ejemplo 10:30.
+      - { label: Contenido provisional, name: provisional, widget: boolean, default: true }
+      - label: Contenido de demostración
+        name: demo
+        widget: boolean
+        default: false
+        hint: Marcar cuando el registro sea una muestra para ilustrar el funcionamiento del sitio.
+      - label: Estado editorial
+        name: estado_editorial
+        widget: select
+        required: false
+        default: no_verificado
+        options:
+          - { label: Confirmado por fuente verificable, value: confirmado }
+          - { label: Histórico verificado, value: historico }
+          - { label: Pendiente de confirmación, value: pendiente }
+          - { label: No verificado (no se publica), value: no_verificado }
+        hint: >-
+          Confirmado/histórico: respaldado por una fuente oficial verificable.
+          Pendiente: aún no anunciado oficialmente (se publica sin datos inventados).
+          No verificado: no se publica en el sitio, salvo demostración académica explícita.
+      - { label: Fuente (nombre), name: fuente_nombre, widget: string, required: false, hint: "Nombre de la fuente oficial, por ejemplo: Noticia UNQ del 09/06/2025." }
+      - { label: Fuente (URL), name: fuente_url, widget: string, required: false, hint: "URL completa de la fuente verificable (https://…)." }
+      - { label: Fecha de verificación, name: fecha_verificacion, widget: datetime, required: false, hint: "Fecha en que el dato fue contrastado con la fuente." }
+      - { label: Observaciones editoriales, name: observaciones_editoriales, widget: text, required: false, hint: "Discrepancias, vacíos o decisiones de edición relacionadas con este registro." }
+      - { label: Cuerpo, name: body, widget: markdown, required: false }
+
+  # ==============================
+  # CONFERENCIAS
+  # ==============================
+  - name: conferencias
+    label: Conferencias
+    label_singular: Conferencia
+    folder: content/conferencias
+    create: true
+    slug: "{{conference_id}}"
+    identifier_field: conference_id
+    extension: md
+    format: frontmatter
+    summary: "{{title}}"
+    fields:
+      - label: Identificador
+        name: conference_id
+        widget: string
+        required: true
+        pattern: ['^conf-[0-9]{3}$', 'Formato requerido: conf-001']
+        hint: Clave estable y única. El panel rechaza identificadores repetidos y evita archivos con sufijos como -1.
+      - { label: Título, name: title, widget: string, required: true }
+      - label: Edición
+        name: edition
+        widget: relation
+        collection: ediciones
+        value_field: edition_id
+        display_fields: [title]
+        search_fields: [title, year]
+        required: true
+      - { label: Ponente, name: speaker, widget: string, required: true }
+      - { label: Duración, name: duration, widget: string, required: true }
+      - label: Participantes
+        name: participants
+        widget: relation
+        collection: participantes
+        value_field: participant_id
+        display_fields: [name]
+        search_fields: [name, country]
+        multiple: true
+        required: false
+      - { label: Descripción, name: description, widget: text, required: true }
+      - { label: Temas, name: topics, widget: list, required: false }
+      - label: URL del video
+        name: video_url
+        widget: string
+        required: false
+        hint: "YouTube o Vimeo se incrustan automáticamente; cualquier otra URL se muestra como enlace externo."
+      - { label: Contenido provisional, name: provisional, widget: boolean, default: true }
+      - label: Contenido de demostración
+        name: demo
+        widget: boolean
+        default: false
+        hint: Marcar cuando el registro sea una muestra para ilustrar el funcionamiento del sitio.
+      - label: Estado editorial
+        name: estado_editorial
+        widget: select
+        required: false
+        default: no_verificado
+        options:
+          - { label: Confirmado por fuente verificable, value: confirmado }
+          - { label: Histórico verificado, value: historico }
+          - { label: Pendiente de confirmación, value: pendiente }
+          - { label: No verificado (no se publica), value: no_verificado }
+        hint: >-
+          Confirmado/histórico: respaldado por una fuente oficial verificable.
+          Pendiente: aún no anunciado oficialmente (se publica sin datos inventados).
+          No verificado: no se publica en el sitio, salvo demostración académica explícita.
+      - { label: Fuente (nombre), name: fuente_nombre, widget: string, required: false, hint: "Nombre de la fuente oficial, por ejemplo: Noticia UNQ del 09/06/2025." }
+      - { label: Fuente (URL), name: fuente_url, widget: string, required: false, hint: "URL completa de la fuente verificable (https://…)." }
+      - { label: Fecha de verificación, name: fecha_verificacion, widget: datetime, required: false, hint: "Fecha en que el dato fue contrastado con la fuente." }
+      - { label: Observaciones editoriales, name: observaciones_editoriales, widget: text, required: false, hint: "Discrepancias, vacíos o decisiones de edición relacionadas con este registro." }
+      - { label: Cuerpo, name: body, widget: markdown, required: false }
+
+  # ==============================
+  # NOVEDADES
+  # ==============================
+  - name: novedades
+    label: Novedades
+    label_singular: Novedad
+    folder: content/novedades
+    create: true
+    slug: "{{news_id}}"
+    identifier_field: news_id
+    extension: md
+    format: frontmatter
+    summary: "{{title}}"
+    fields:
+      - label: Identificador
+        name: news_id
+        widget: string
+        required: true
+        pattern: ['^news-[0-9]{3}$', 'Formato requerido: news-001']
+        hint: Clave estable y única. El panel rechaza identificadores repetidos y evita archivos con sufijos como -1.
+      - { label: Título, name: title, widget: string, required: true }
+      - label: Fecha
+        name: date
+        widget: datetime
+        required: true
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+      - { label: Categoría, name: category, widget: string, required: true }
+      - { label: Contenido, name: content, widget: text, required: true }
+      - label: Edición asociada
+        name: edition
+        widget: relation
+        collection: ediciones
+        value_field: edition_id
+        display_fields: [title]
+        search_fields: [title, year]
+        required: false
+      - { label: Contenido provisional, name: provisional, widget: boolean, default: true }
+      - label: Contenido de demostración
+        name: demo
+        widget: boolean
+        default: false
+        hint: Marcar cuando el registro sea una muestra para ilustrar el funcionamiento del sitio.
+      - label: Estado editorial
+        name: estado_editorial
+        widget: select
+        required: false
+        default: no_verificado
+        options:
+          - { label: Confirmado por fuente verificable, value: confirmado }
+          - { label: Histórico verificado, value: historico }
+          - { label: Pendiente de confirmación, value: pendiente }
+          - { label: No verificado (no se publica), value: no_verificado }
+        hint: >-
+          Confirmado/histórico: respaldado por una fuente oficial verificable.
+          Pendiente: aún no anunciado oficialmente (se publica sin datos inventados).
+          No verificado: no se publica en el sitio, salvo demostración académica explícita.
+      - { label: Fuente (nombre), name: fuente_nombre, widget: string, required: false, hint: "Nombre de la fuente oficial, por ejemplo: Noticia UNQ del 09/06/2025." }
+      - { label: Fuente (URL), name: fuente_url, widget: string, required: false, hint: "URL completa de la fuente verificable (https://…)." }
+      - { label: Fecha de verificación, name: fecha_verificacion, widget: datetime, required: false, hint: "Fecha en que el dato fue contrastado con la fuente." }
+      - { label: Observaciones editoriales, name: observaciones_editoriales, widget: text, required: false, hint: "Discrepancias, vacíos o decisiones de edición relacionadas con este registro." }
+      - { label: Cuerpo, name: body, widget: markdown, required: false }

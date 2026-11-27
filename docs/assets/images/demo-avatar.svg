@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Avatar abstracto de muestra">
+  <rect width="200" height="200" rx="22" fill="#d81b60"/>
+  <circle cx="100" cy="72" r="42" fill="#fce4ec"/>
+  <path d="M18 190c8-64 42-92 82-92s74 28 82 92z" fill="#283593"/>
+  <circle cx="100" cy="72" r="42" fill="none" stroke="#b0004f" stroke-opacity=".35" stroke-width="3"/>
+  <text x="100" y="185" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#fce4ec" letter-spacing="1.5">DEMOSTRACIÓN</text>
+</svg>

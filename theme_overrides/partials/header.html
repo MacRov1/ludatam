@@ -1,0 +1,86 @@
+{#-
+  LUDATAM - cabecera institucional con navegación horizontal.
+  Ruta: theme_overrides/partials/header.html (custom_dir de mkdocs.yml)
+  Conserva los componentes de Material (buscador, cajón móvil y enlaces)
+  y agrega menús desplegables para las subsecciones.
+  Relaciones: docs/assets/images/ludatam-logo.svg (logo), docs/assets/css/ludatam/navigation.css (estilos)
+-#}
+{% set class = "md-header ludatam-header" %}
+<header class="{{ class }}" data-md-component="header">
+  <nav class="md-header__inner md-grid ludatam-header__inner" aria-label="Cabecera del sitio">
+
+    <label class="md-header__button md-icon ludatam-header__menu" for="__drawer" aria-label="Abrir menú de navegación">
+      {% set icon = config.theme.icon.menu or "material/menu" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </label>
+
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="ludatam-brand" aria-label="{{ config.site_name }} — Inicio">
+      {% if config.theme.logo %}
+        <img src="{{ config.theme.logo | url }}" alt="" class="ludatam-brand__mark">
+      {% else %}
+        {% set icon = config.theme.icon.logo or "material/library" %}
+        <span class="ludatam-brand__mark">{% include ".icons/" ~ icon ~ ".svg" %}</span>
+      {% endif %}
+      <span class="ludatam-brand__text">
+        <strong>{{ config.site_name }}</strong>
+        <small>Educación y cultura lúdica</small>
+      </span>
+    </a>
+
+    {% if nav %}
+      <nav class="ludatam-nav" aria-label="Navegación principal" data-ludatam-nav>
+        <ul class="ludatam-nav__list">
+          {% for item in nav.items %}
+            {% set child_active = item.children | default([]) | selectattr("active") | list if item.children else [] %}
+            {% set active = item.active or (child_active | length > 0) or (item.url and page and page.url == item.url) %}
+            {% if item.children %}
+              {% set first = item.children | first %}
+              <li class="ludatam-nav__item ludatam-nav__item--has-children{% if active %} is-active{% endif %}">
+                <a href="{{ first.url | url }}" class="ludatam-nav__link" aria-haspopup="true" aria-expanded="false">
+                  <span>{{ item.title }}</span>
+                  <svg class="ludatam-nav__caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <ul class="ludatam-nav__submenu">
+                  {% for child in item.children %}
+                    <li>
+                      <a href="{{ child.url | url }}" class="ludatam-nav__sublink{% if child.active %} is-active{% endif %}"{% if child.active %} aria-current="page"{% endif %}>
+                        {{ child.title }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </li>
+            {% else %}
+              <li class="ludatam-nav__item{% if active %} is-active{% endif %}">
+                <a href="{{ item.url | url }}" class="ludatam-nav__link"{% if active %} aria-current="page"{% endif %}>
+                  {{ item.title }}
+                </a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+
+    <div class="ludatam-header__actions">
+      {% if config.theme.palette %}
+        {% if not config.theme.palette is mapping %}
+          {% include "partials/palette.html" %}
+        {% endif %}
+      {% endif %}
+      {% if "material/search" in config.plugins %}
+        {% set search = config.plugins["material/search"] | attr("config") %}
+        {% if search.enabled %}
+          <label class="md-header__button md-icon" for="__search" aria-label="Buscar">
+            {% set icon = config.theme.icon.search or "material/magnify" %}
+            {% include ".icons/" ~ icon ~ ".svg" %}
+          </label>
+          {% include "partials/search.html" %}
+        {% endif %}
+      {% endif %}
+    </div>
+
+  </nav>
+</header>

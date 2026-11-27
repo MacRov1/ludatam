@@ -1,0 +1,184 @@
+/* ==========================================================================
+   LUDATAM · Cronograma, video y contenido de demostración
+   Ruta: docs/assets/css/ludatam/schedule.css (importado por ludatam.css)
+   Cronograma, video y contenido de demostración. Importado por ludatam.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Cronograma: bloques de día y sesiones
+   -------------------------------------------------------------------------- */
+.ludatam-sessions {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+.ludatam-session {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.ludatam-day {
+  display: grid;
+  place-items: center;
+  gap: 0.1rem;
+  padding: 0.75rem 0.4rem;
+  border-radius: var(--ludatam-radius-sm);
+  background: var(--ludatam-gradient);
+  color: var(--ludatam-white);
+  text-align: center;
+}
+
+.ludatam-day__weekday {
+  color: var(--ludatam-pink-hero);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ludatam-day__num {
+  font-family: var(--ludatam-font-display);
+  font-size: 1.9rem;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.ludatam-day__month {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ludatam-session__body {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ludatam-session__time {
+  margin: 0;
+  color: var(--ludatam-pink-700);
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+}
+
+.ludatam-session h3 {
+  margin: 0;
+}
+
+.ludatam-session__participants {
+  color: var(--ludatam-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.ludatam-session__participants strong {
+  color: var(--ludatam-ink-soft);
+}
+
+.ludatam-session__participants a {
+  color: var(--ludatam-indigo-700);
+}
+
+@media screen and (max-width: 44.9375em) {
+  .ludatam-session {
+    grid-template-columns: 3.9rem minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .ludatam-day__num {
+    font-size: 1.35rem;
+  }
+
+  .ludatam-day__month {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Video incrustado de conferencias
+   -------------------------------------------------------------------------- */
+.ludatam-video {
+  margin: 2rem 0 0;
+  padding: 0.8rem;
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius);
+  background: var(--ludatam-surface-alt);
+  box-shadow: var(--ludatam-shadow-sm);
+}
+
+.ludatam-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--ludatam-radius-sm);
+  background: #000;
+}
+
+.ludatam-video__note {
+  margin: 0.5rem 0 0;
+  color: var(--ludatam-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.ludatam-video__note a {
+  color: var(--ludatam-indigo-700);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ludatam-video--link {
+  padding: 1.1rem 1.25rem;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Contenido de demostración: distinción visual
+   -------------------------------------------------------------------------- */
+.ludatam-card__flag--demo {
+  border-color: var(--ludatam-amber-200);
+  background: var(--ludatam-amber-50);
+  color: var(--ludatam-amber-text);
+}
+
+.ludatam-notice--demo {
+  border-left-color: var(--ludatam-amber-400);
+  background: var(--ludatam-amber-50);
+}
+
+.ludatam-hero__flag--demo {
+  border-color: rgba(255, 213, 79, 0.65);
+  background: rgba(255, 224, 130, 0.18);
+  color: var(--ludatam-amber-200);
+}
+
+.ludatam-record-media {
+  margin: 0 0 2rem;
+  padding: 0.8rem;
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius);
+  background: var(--ludatam-white);
+  box-shadow: var(--ludatam-shadow-sm);
+}
+
+.ludatam-record-media img {
+  display: block;
+  max-width: 18rem;
+  width: 100%;
+  height: auto;
+  border-radius: var(--ludatam-radius-sm);
+}
+
+.ludatam-card__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--ludatam-radius-sm);
+  box-shadow: var(--ludatam-shadow-sm);
+}

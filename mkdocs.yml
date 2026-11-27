@@ -1,0 +1,97 @@
+site_name: LUDATAM
+# PENDIENTE: actualizar al dominio real de Vercel antes de publicar.
+site_url: http://127.0.0.1:8000/
+site_description: Encuentro Latinoamericano de Educación y Cultura Lúdica
+site_author: LUDATAM
+copyright: LUDATAM · Encuentro Latinoamericano de Educación y Cultura Lúdica
+
+theme:
+  name: material
+  custom_dir: theme_overrides
+  language: es
+  logo: assets/images/ludatam-logo.svg
+  favicon: assets/images/ludatam-logo.svg
+  # Se usa la tipografía del sistema para evitar dependencias externas.
+  font: false
+  palette:
+    primary: indigo
+    accent: pink
+  features:
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Inicio: index.md
+  - LUDATAM:
+      - Presentación: presentacion.md
+      - Información de contacto: contacto.md
+  - Ediciones:
+      - Ediciones anteriores: ediciones-anteriores.md
+      - Próxima edición: proxima-edicion.md
+      - Archivo de ediciones: ediciones.md
+  - Juegos: catalogo-juegos.md
+  - Actividades: actividades.md
+  - Programación: programacion.md
+  - Participantes: participantes.md
+  - Conferencias: conferencias.md
+  - Novedades: novedades.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      title: En esta página
+  - pymdownx.details
+  - pymdownx.superfences
+
+plugins:
+  - search:
+      lang: es
+  - extrafiles:
+      files:
+        - src: content/ediciones/**
+          dest: ediciones/
+        - src: content/juegos/**
+          dest: juegos/
+        - src: content/participantes/**
+          dest: participantes/
+        - src: content/conferencias/**
+          dest: conferencias/
+        - src: content/actividades/**
+          dest: actividades/
+        - src: content/novedades/**
+          dest: novedades/
+        - src: admin/config.yml
+          dest: admin/config.yml
+
+hooks:
+  - hooks/ludatam.py
+
+# Los contenidos de content/ se publican mediante extrafiles y no forman parte
+# de la navegación principal; se evita así el aviso de "páginas fuera del nav".
+not_in_nav: |
+  ediciones/**
+  juegos/**
+  participantes/**
+  conferencias/**
+  actividades/**
+  novedades/**
+
+use_directory_urls: true
+watch: []
+
+extra_css:
+  - assets/css/ludatam.css
+  - assets/css/ludatam-agent.css
+
+extra_javascript:
+  - assets/js/ludatam.js
+  - assets/js/ludatam-agent.js
+
+extra:
+  ludatam_version: "FASE 6 - rediseño visual y españolización"

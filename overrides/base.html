@@ -1,0 +1,10 @@
+{% extends "!base.html" %}
+{% block head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ request.url.scheme }}://{{ request.url.host }}{{ request.url.path | replace('index', 'css') | replace('site', 'assets') }}/css/main.css">
+{% endblock %}
+{% block content %}
+  <main class="md-main" role="main">
+    {% block content_inner %}{% endblock %}
+  </main>
+{% endblock %}

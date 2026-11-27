@@ -1,0 +1,397 @@
+/* ==========================================================================
+   LUDATAM · Navegación
+   Ruta: docs/assets/css/ludatam/navigation.css (importado por ludatam.css)
+   Cabecera, marca (logo), navegación horizontal y menús desplegables. Importado por ludatam.css.
+   Cabecera institucional, menú horizontal, desplegables, cajón móvil y pie.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Cabecera
+   -------------------------------------------------------------------------- */
+.ludatam-header {
+  color: var(--ludatam-white);
+  background: var(--ludatam-gradient);
+  box-shadow: 0 0.25rem 1.5rem rgba(17, 26, 77, 0.18);
+  transition: box-shadow 0.25s ease;
+}
+
+.ludatam-header.is-scrolled {
+  box-shadow: 0 0.5rem 2rem rgba(17, 26, 77, 0.28);
+}
+
+.ludatam-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 3.4rem;
+  max-width: 90rem;
+  padding: 0 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Marca
+   -------------------------------------------------------------------------- */
+.ludatam-brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ludatam-white);
+  text-decoration: none;
+  border-radius: 0.45rem;
+}
+
+.ludatam-brand:focus-visible {
+  outline: 2px solid var(--ludatam-pink-600);
+  outline-offset: 3px;
+}
+
+.ludatam-brand:hover {
+  color: var(--ludatam-white);
+  text-decoration: none;
+}
+
+.ludatam-brand__mark {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+}
+
+.ludatam-brand__text {
+  display: grid;
+  gap: 0.05rem;
+  line-height: 1;
+}
+
+.ludatam-brand__text strong {
+  font-family: var(--ludatam-font-display);
+  font-size: 1.02rem;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+}
+
+.ludatam-brand__text small {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.ludatam-header__menu {
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Navegación horizontal
+   -------------------------------------------------------------------------- */
+.ludatam-nav {
+  margin-left: auto;
+}
+
+.ludatam-nav__list,
+.ludatam-nav__submenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ludatam-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.05rem;
+}
+
+.ludatam-nav__item {
+  position: relative;
+}
+
+.ludatam-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.52rem 0.62rem 0.62rem;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+/* Indicador de navegación: texto blanco + subrayado blanco puro 2.5 px.
+   Único indicador visual (sin fondo, sin píldora, sin sombra) en hover,
+   estado activo o ambos. El subrayado es idéntico en hover y en activo;
+   nunca aparecen dos líneas superpuestas. Foco de teclado = outline rosa
+   oficial (base.css), nunca píldora. */
+.ludatam-nav__link:hover,
+.ludatam-nav__link:focus-visible,
+.ludatam-nav__item.is-active > .ludatam-nav__link {
+  color: var(--ludatam-white);
+  text-decoration: none;
+}
+
+.ludatam-nav__link:hover::after,
+.ludatam-nav__item.is-active > .ludatam-nav__link::after {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.22rem;
+  left: 0.85rem;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--ludatam-white);
+  content: "";
+  animation: ludatam-nav-underline 0.28s ease both;
+}
+
+/* foco de teclado: outline rosa oficial (base.css); radio pequeño para que
+   el contorno no se vea píldora. Sin fondo, sin sombra, sin grosor extra. */
+.ludatam-nav__link:focus-visible {
+  border-radius: 0.4rem;
+}
+
+@keyframes ludatam-nav-underline {
+  from { transform: scaleX(0.15); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+.ludatam-nav__caret {
+  width: 0.8rem;
+  height: 0.8rem;
+  opacity: 0.7;
+  transition: transform 0.18s ease;
+}
+
+.ludatam-nav__item:hover > .ludatam-nav__link .ludatam-nav__caret,
+.ludatam-nav__item:focus-within > .ludatam-nav__link .ludatam-nav__caret,
+.ludatam-nav__item.is-open > .ludatam-nav__link .ludatam-nav__caret {
+  transform: rotate(180deg);
+}
+
+/* Desplegables */
+.ludatam-nav__submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 6;
+  min-width: 16rem;
+  padding: 0.45rem;
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius);
+  background: var(--ludatam-white);
+  box-shadow: var(--ludatam-shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.35rem);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s ease;
+}
+
+.ludatam-nav__item:hover > .ludatam-nav__submenu,
+.ludatam-nav__item:focus-within > .ludatam-nav__submenu,
+.ludatam-nav__item.is-open > .ludatam-nav__submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.ludatam-nav__sublink {
+  display: block;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--ludatam-radius-sm);
+  color: var(--ludatam-ink-soft);
+  font-size: 0.76rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.ludatam-nav__sublink:hover,
+.ludatam-nav__sublink:focus-visible,
+.ludatam-nav__sublink.is-active {
+  background: var(--ludatam-indigo-50);
+  color: var(--ludatam-indigo-800);
+  text-decoration: none;
+}
+
+.ludatam-nav__sublink.is-active {
+  box-shadow: inset 3px 0 0 var(--ludatam-pink-600);
+}
+
+/* --------------------------------------------------------------------------
+   Acciones de cabecera: buscador y paleta
+   -------------------------------------------------------------------------- */
+.ludatam-header__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.1rem;
+  margin-left: 0.4rem;
+}
+
+.ludatam-header__actions .md-search {
+  padding: 0;
+}
+
+.ludatam-header__actions .md-search__inner {
+  float: none;
+}
+
+.ludatam-header__actions .md-search__form {
+  border-radius: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   Cajón móvil
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 76.234375em) {
+  .ludatam-nav {
+    display: none;
+  }
+
+  .ludatam-header__inner {
+    min-height: 3.2rem;
+    padding: 0 0.65rem;
+  }
+
+  .ludatam-brand {
+    margin-right: auto;
+  }
+
+  .ludatam-brand__text small {
+    display: none;
+  }
+
+  .md-nav--primary .md-nav__title[for="__drawer"] {
+    background: var(--ludatam-gradient);
+    color: var(--ludatam-white);
+  }
+
+  .md-nav--primary .md-nav__title[for="__drawer"] .md-logo {
+    border-radius: 0.4rem;
+  }
+
+  .md-nav--primary .md-nav__link {
+    border-radius: 0.4rem;
+  }
+
+  .md-nav--primary .md-nav__link--active,
+  .md-nav--primary .md-nav__link:hover {
+    color: var(--ludatam-pink-600);
+  }
+}
+
+@media screen and (min-width: 76.25em) {
+  .ludatam-header__menu {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Pie institucional
+   -------------------------------------------------------------------------- */
+.ludatam-footer {
+  margin-top: 3rem;
+  background: var(--ludatam-footer);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ludatam-footer__main {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1.6fr) repeat(3, minmax(8rem, 1fr));
+  gap: 2rem;
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}
+
+.ludatam-footer__brand > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ludatam-white);
+  font-family: var(--ludatam-font-display);
+  font-size: 1.05rem;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+}
+
+.ludatam-footer__brand > a:hover {
+  color: var(--ludatam-white);
+}
+
+.ludatam-footer__mark {
+  width: 2rem;
+  height: 2rem;
+}
+
+.ludatam-footer__brand p {
+  max-width: 30ch;
+  margin: 0.9rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.ludatam-footer__brand .ludatam-footer__note {
+  margin-top: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.68rem;
+}
+
+.ludatam-footer__heading {
+  margin: 0 0 0.9rem;
+  color: var(--ludatam-white);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ludatam-footer__col ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ludatam-footer__col a {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.76rem;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.ludatam-footer__col a:hover,
+.ludatam-footer__col a:focus-visible {
+  color: var(--ludatam-white);
+  text-decoration: none;
+}
+
+.ludatam-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  /* Reserva el área del botón flotante del asistente (FAB: right/bottom
+     1.1rem + 3.75rem de ancho ≈ 97px de borde al texto) y su halo de
+     sombra, para que no tape ni tiña el texto del pie. */
+  padding-right: 6rem;
+  padding-bottom: 2.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.68rem;
+}
+
+.ludatam-footer__bottom p {
+  margin: 0;
+}

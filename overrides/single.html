@@ -1,0 +1,24 @@
+{% set content = content | default('', true) %}
+{% set title = title | default(page.title | default(''), true) %}
+
+{% if page.title %}
+<h1 class="md-title">{{ page.title }}</h1>
+{% endif %}
+
+{% if page.date %}
+<p class="md-subtitle">{{ page.date }}</p>
+{% endif %}
+
+{% if page.file.name %}
+<p class="md-file-name">Archivo: {{ page.file.name }}</p>
+{% endif %}
+
+<div class="md-content">
+  {{ content }}
+</div>
+
+{% if page.file.path %}
+<p class="md-source-link">
+  <a href="{{ page.file.path | url(true) }}">Ver origen</a>
+</p>
+{% endif %}

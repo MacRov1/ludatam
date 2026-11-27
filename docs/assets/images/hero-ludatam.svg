@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">Cultura lúdica latinoamericana</title>
+  <desc id="heroDesc">Ilustración abstracta de un tablero, fichas, dados y cartas que representa el encuentro entre juego, educación y comunidad.</desc>
+  <defs>
+    <linearGradient id="board" x1="90" y1="70" x2="540" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f8bbd0" stop-opacity=".95"/>
+      <stop offset=".52" stop-color="#f06292" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#7986cb" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="cardFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#e8eaf6" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="piece" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffd1e1"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#050a28" flood-opacity=".35"/>
+    </filter>
+    <filter id="small" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#050a28" flood-opacity=".3"/>
+    </filter>
+  </defs>
+
+  <g opacity=".55" fill="none" stroke="#ffffff" stroke-opacity=".18">
+    <circle cx="320" cy="250" r="208" stroke-dasharray="2 12"/>
+    <circle cx="320" cy="250" r="164"/>
+  </g>
+
+  <g transform="translate(102 88) rotate(-8 220 180)" filter="url(#soft)">
+    <rect width="430" height="330" rx="30" fill="url(#board)"/>
+    <rect x="14" y="14" width="402" height="302" rx="22" fill="none" stroke="#ffffff" stroke-opacity=".38" stroke-dasharray="6 12"/>
+    <g stroke="#ffffff" stroke-opacity=".2" stroke-width="1.5">
+      <path d="M14 114h402M14 214h402M114 14v302M214 14v302M314 14v302"/>
+    </g>
+    <g fill="#ffffff" fill-opacity=".32">
+      <circle cx="64" cy="64" r="8"/>
+      <circle cx="364" cy="64" r="8"/>
+      <circle cx="64" cy="264" r="8"/>
+      <circle cx="364" cy="264" r="8"/>
+    </g>
+    <path d="M64 264c44-36 78 24 118-8s62-86 118-54 40 62 64 34" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 14"/>
+  </g>
+
+  <g filter="url(#small)">
+    <g transform="translate(408 314) rotate(13)">
+      <rect width="96" height="96" rx="22" fill="url(#cardFace)"/>
+      <g fill="#d81b60">
+        <circle cx="30" cy="30" r="7"/>
+        <circle cx="66" cy="30" r="7"/>
+        <circle cx="30" cy="66" r="7"/>
+        <circle cx="66" cy="66" r="7"/>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(92 342) rotate(-6)" filter="url(#small)">
+    <rect width="112" height="84" rx="20" fill="url(#cardFace)"/>
+    <path d="M30 24h52M30 40h38M30 56h46" stroke="#3949ab" stroke-width="7" stroke-linecap="round" stroke-opacity=".75"/>
+  </g>
+
+  <g filter="url(#small)">
+    <g transform="translate(172 124) rotate(-14)">
+      <rect width="66" height="66" rx="16" fill="#ffffff"/>
+      <g fill="#3949ab">
+        <circle cx="20" cy="20" r="5.4"/>
+        <circle cx="46" cy="20" r="5.4"/>
+        <circle cx="33" cy="33" r="5.4"/>
+        <circle cx="20" cy="46" r="5.4"/>
+        <circle cx="46" cy="46" r="5.4"/>
+      </g>
+    </g>
+    <g transform="translate(486 168) rotate(16)">
+      <rect width="54" height="54" rx="13" fill="#ffffff"/>
+      <g fill="#d81b60">
+        <circle cx="15" cy="15" r="4.5"/>
+        <circle cx="39" cy="15" r="4.5"/>
+        <circle cx="27" cy="39" r="4.5"/>
+      </g>
+    </g>
+  </g>
+
+  <g fill="url(#piece)" filter="url(#small)">
+    <path d="M320 96c-9 0-16 7-16 16 0 6 3 10 7 14l-12 32c-2 5 2 10 8 10h26c6 0 10-5 8-10l-12-32c4-4 7-8 7-14 0-9-7-16-16-16z"/>
+    <path d="M214 300c-7 0-12 5-12 12 0 4 2 7 5 10l-9 24c-2 4 1 8 6 8h20c5 0 8-4 6-8l-9-24c3-3 5-6 5-10 0-7-5-12-12-12z" opacity=".78"/>
+    <path d="M464 360c-7 0-12 5-12 12 0 4 2 7 5 10l-9 24c-2 4 1 8 6 8h20c5 0 8-4 6-8l-9-24c3-3 5-6 5-10 0-7-5-12-12-12z" opacity=".78"/>
+  </g>
+
+  <g fill="none" stroke="#f8bbd0" stroke-opacity=".7" stroke-width="3" stroke-linecap="round">
+    <path d="M74 196c18-12 32 10 48-2"/>
+    <path d="M528 268c14-10 26 8 40-2"/>
+  </g>
+</svg>

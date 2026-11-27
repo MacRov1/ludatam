@@ -1,0 +1,6 @@
+mkdocs
+mkdocs-material
+pyyaml
+mkdocs-extrafiles
+fastapi
+uvicorn

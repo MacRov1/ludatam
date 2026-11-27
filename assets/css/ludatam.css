@@ -1,0 +1,87 @@
+/* LUDATAM - CSS Personalizado */
+/* Identidad visual: educación, cultura lúdica, encuentro latinoamericano */
+
+/* Colores corporativos */
+:root {
+  --md-primary-color: indigo;
+  --md-accent-color: pink;
+  --md-background-color: #fafafa;
+  --md-text-color: #212121;
+}
+
+/* Personalización del encabezado */
+.md-header__title {
+  font-size: 1.5rem !important;
+}
+
+/* Tarjetas para juegos y actividades */
+.md-card {
+  border-left: 4px solid var(--md-primary-color);
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.md-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Estilo para enlaces de navegación */
+.md-nav__link:hover {
+  color: var(--md-accent-color) !important;
+}
+
+/* Mejoras en la tipografía */
+.md-content h1,
+.md-content h2,
+.md-content h3 {
+  font-weight: 600 !important;
+  margin-top: 1.5em !important;
+  margin-bottom: 0.5em !important;
+}
+
+/* Estilo para los bloques de contenido principal */
+.md-typeset p {
+  line-height: 1.6 !important;
+  margin-bottom: 1em !important;
+}
+
+/* Mejoras en las listas */
+.md-typeset ul,
+.md-typeset ol {
+  margin-left: 20px !important;
+  margin-bottom: 1em !important;
+}
+
+/* Links destacados */
+a.md-nav__link[href*="ediciones"] {
+  color: var(--md-primary-color);
+}
+
+a.md-nav__link[href*="juegos"] {
+  color: var(--md-primary-color);
+}
+
+a.md-nav__link[href*="participantes"] {
+  color: var(--md-primary-color);
+}
+
+/* Estilo para badges y etiquetas */
+.md-badge {
+  font-size: 0.75em !important;
+  text-transform: uppercase !important;
+}
+
+/* Contenedor principal más ancho para mejor lectura */
+.md-main__inner {
+  max-width: 720px !important;
+}
+
+/* Animaciones sutiles */
+@keyframe fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.md-content > *:first-child {
+  animation: fadeIn 0.3s ease-out;
+}

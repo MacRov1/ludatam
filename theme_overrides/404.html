@@ -1,0 +1,20 @@
+{% extends "main.html" %}
+{% block content %}
+  <div class="ludatam-error">
+    <p class="ludatam-eyebrow">Error 404</p>
+    <svg class="ludatam-error__art" viewBox="0 0 320 130" role="img" aria-hidden="true" focusable="false">
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="14" y="24" width="96" height="96" rx="20" transform="rotate(-7 62 72)" fill="#e8eaf6" stroke="#3949ab" stroke-opacity=".35" stroke-width="3"/>
+        <circle cx="44" cy="54" r="11" fill="#3949ab" opacity=".82"/>
+        <circle cx="92" cy="54" r="11" fill="#3949ab" opacity=".82"/>
+        <circle cx="68" cy="75" r="11" fill="#d81b60"/>
+        <circle cx="44" cy="97" r="11" fill="#3949ab" opacity=".82"/>
+        <circle cx="92" cy="97" r="11" fill="#3949ab" opacity=".82"/>
+        <path d="M170 104c26-22 36 14 56-2 12-10 26 8 40-2" fill="none" stroke="#d81b60" stroke-opacity=".55" stroke-width="6"/>
+      </g>
+    </svg>
+    <h1>Página no encontrada</h1>
+    <p>La página que buscás no existe o cambió de dirección.</p>
+    <a class="ludatam-button ludatam-button--primary" href="{{ 'index.html' | url }}">Volver al inicio</a>
+  </div>
+{% endblock %}

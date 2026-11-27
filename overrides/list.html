@@ -1,0 +1,20 @@
+{% set items = items | default([]) %}
+
+<h2>{% if title %}{{ title }}{% else %}Catálogo{% endif %}</h2>
+
+{% if items %}
+  <ul class="md-list">
+  {% for item in items %}
+    <li>
+      <a href="{{ item.file.path | url(true) | default(item.url, '') }}"{}>
+        {{ item.title | default(item.file.name, 'Sin título') }}
+      </a>
+      {% if item.date %}
+      <span class="md-list-date">{{ item.date }}</span>
+      {% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No hay contenido disponible.</p>
+  {% endif %}

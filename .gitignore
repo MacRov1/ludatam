@@ -1,0 +1,18 @@
+# Generados
+site/
+.publish/
+logs/
+
+# Dependencias
+node_modules/
+__pycache__/
+*.pyc
+
+# Secretos y autenticacion local
+.env
+admin/local-auth.json
+admin/local-auth.json.bak
+
+# Temporales
+*.tmp
+*.log

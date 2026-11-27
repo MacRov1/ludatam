@@ -1,0 +1,393 @@
+/* ==========================================================================
+   LUDATAM · Base
+   Ruta: docs/assets/css/ludatam/base.css (importado por ludatam.css)
+   Variables, reset, tipografía y utilidades base. Importado por ludatam.css.
+   Tokens, tipografía, layout general, botones y ajustes de Material.
+   ========================================================================== */
+
+:root {
+  --ludatam-ink: #171a2b;
+  --ludatam-ink-soft: #3f4459;
+  --ludatam-muted: #5c6280; /* AA sobre blanco (5.6+) */
+  --ludatam-indigo-950: #111a4d;
+  --ludatam-indigo-900: #1a237e;
+  --ludatam-indigo-800: #283593;
+  --ludatam-indigo-700: #303f9f;
+  --ludatam-indigo-600: #3949ab;
+  --ludatam-indigo-100: #e8eaf6;
+  --ludatam-indigo-50: #f3f4fb;
+  --ludatam-pink-700: #b0004f;
+  --ludatam-pink-600: #d81b60;
+  --ludatam-pink-100: #fce4ec;
+  --ludatam-pink-hero: #f8bbd0;
+  --ludatam-pink-soft: #ffd1e1;
+  --ludatam-white: #ffffff;
+  --ludatam-surface: #ffffff;
+  --ludatam-surface-alt: #f7f8fc;
+  --ludatam-border: #e3e6f0;
+  --ludatam-border-strong: #ccd2e2;
+  --ludatam-page: #fbfcff;
+  --ludatam-footer: #0f173d;
+
+  /* Avisos y estados (familia ámbar/demo) */
+  --ludatam-amber-50: var(--ludatam-amber-50);
+  --ludatam-amber-200: var(--ludatam-amber-200);
+  --ludatam-amber-400: var(--ludatam-amber-400);
+  --ludatam-amber-border: var(--ludatam-amber-border);
+  --ludatam-amber-text: #6b5200;
+  --ludatam-amber-strong: var(--ludatam-amber-strong);
+  --ludatam-amber-strong-2: var(--ludatam-amber-strong-2);
+  --ludatam-amber-icon: var(--ludatam-amber-icon);
+
+  /* Estados del asistente/avisos institucionales */
+  --ludatam-status-warn: #ffe9a8;
+  --ludatam-status-off: #ffd9e8;
+  --ludatam-status-ok: #34d399;
+  --ludatam-status-error: #f87171;
+  --ludatam-status-demo: #ffca3a;
+
+  /* Radios, sombras, glow */
+  --ludatam-radius-sm: 0.55rem;
+  --ludatam-radius: 0.9rem;
+  --ludatam-radius-lg: 1.4rem;
+  --ludatam-shadow-sm: 0 1px 2px rgba(17, 26, 77, 0.05), 0 4px 14px rgba(17, 26, 77, 0.05);
+  --ludatam-shadow: 0 12px 32px rgba(17, 26, 77, 0.11);
+  --ludatam-shadow-lg: 0 26px 70px rgba(17, 26, 77, 0.18);
+  --ludatam-glow-pink: 0 14px 34px rgba(216, 27, 96, 0.38);
+
+  /* Gradientes institucionales (familias consolidadas) */
+  --ludatam-gradient: linear-gradient(135deg, #111a4d 0%, #283593 48%, #4a5bc4 100%);
+  --ludatam-gradient-pink: linear-gradient(135deg, #b0004f 0%, #d81b60 55%, #f06292 100%);
+  --ludatam-gradient-cta: linear-gradient(135deg, #b0004f 0%, #d81b60 46%, #303f9f 125%);
+  --ludatam-gradient-page: linear-gradient(135deg, #ffffff 0%, #f3f4fb 100%);
+  --ludatam-gradient-soft: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+  --ludatam-gradient-warm: linear-gradient(90deg, #f9a825 0%, #f06292 100%);
+  --ludatam-gradient-hero-1: linear-gradient(135deg, #111a4d 0%, #303f9f 52%, #b0004f 130%);
+  --ludatam-gradient-hero-2: linear-gradient(135deg, #111a4d 0%, #3949ab 58%, #d81b60 130%);
+  --ludatam-gradient-hero-3: linear-gradient(135deg, #b0004f 0%, #d81b60 46%, #303f9f 125%);
+
+  /* Espaciado (unidad base = 4px @ root 20px ⇒ 0.2rem) */
+  --space-1: 0.2rem;   /* 4px */
+  --space-2: 0.4rem;   /* 8px */
+  --space-3: 0.8rem;   /* 16px */
+  --space-4: 1.2rem;   /* 24px */
+  --space-5: 1.6rem;   /* 32px */
+  --space-6: 2.4rem;   /* 48px */
+
+  /* Movimiento */
+  --motion-fast: 0.18s ease;
+  --motion-base: 0.28s ease;
+  --motion-slow: 0.45s ease;
+
+  --ludatam-container: 80rem;
+  --ludatam-font-display: "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --ludatam-font-body: "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  --md-text-font: var(--ludatam-font-body);
+  --md-code-font: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ludatam-page);
+  color: var(--ludatam-ink);
+  font-family: var(--ludatam-font-body);
+}
+
+/* --------------------------------------------------------------------------
+   Layout: sin navegación lateral permanente en escritorio.
+   El cajón móvil de Material sigue disponible por debajo del punto de corte.
+   -------------------------------------------------------------------------- */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar.md-sidebar--primary,
+  .md-sidebar.md-sidebar--secondary {
+    display: none;
+  }
+
+  .md-main__inner {
+    max-width: var(--ludatam-container);
+    margin: 1.6rem auto 0;
+    padding: 0 1.25rem;
+  }
+
+  .md-content {
+    width: 100%;
+    max-width: 74rem;
+    margin: 0 auto;
+  }
+
+  .md-content__inner {
+    margin: 0 auto;
+    padding: 0 0.75rem 2.4rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tipografía
+   -------------------------------------------------------------------------- */
+.md-typeset {
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--ludatam-ink-soft);
+  overflow-wrap: break-word;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  color: var(--ludatam-ink);
+  font-family: var(--ludatam-font-display);
+  font-weight: 750;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.md-typeset > h2 {
+  position: relative;
+  margin-top: 2.6rem;
+  padding-left: 0.95rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
+}
+
+.md-typeset > h2::before {
+  position: absolute;
+  top: 0.12em;
+  bottom: 0.12em;
+  left: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--ludatam-gradient-pink);
+  content: "";
+}
+
+.md-typeset > h3 {
+  margin-top: 1.8rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.md-typeset p,
+.md-typeset li {
+  line-height: 1.78;
+}
+
+.md-typeset a {
+  color: var(--ludatam-indigo-700);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+  transition: color 0.18s ease;
+}
+
+.md-typeset a:hover {
+  color: var(--ludatam-pink-600);
+}
+
+.md-typeset ul li::marker {
+  color: var(--ludatam-pink-600);
+}
+
+.md-typeset blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--ludatam-pink-600);
+  border-radius: 0 var(--ludatam-radius-sm) var(--ludatam-radius-sm) 0;
+  background: var(--ludatam-surface-alt);
+  color: var(--ludatam-ink-soft);
+}
+
+.md-typeset hr {
+  height: 1px;
+  margin: 2.5rem 0;
+  border: 0;
+  background: linear-gradient(90deg, var(--ludatam-border), var(--ludatam-pink-100), var(--ludatam-border));
+}
+
+.md-typeset table:not([class]) {
+  overflow: hidden;
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius-sm);
+  box-shadow: var(--ludatam-shadow-sm);
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--ludatam-indigo-50);
+  color: var(--ludatam-indigo-900);
+  font-weight: 700;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-width: 1px;
+  border-radius: var(--ludatam-radius-sm);
+  box-shadow: var(--ludatam-shadow-sm);
+}
+
+.md-typeset .admonition.warning {
+  border-color: var(--ludatam-amber-border);
+  background: var(--ludatam-amber-50);
+  color: var(--ludatam-amber-strong);
+}
+
+.md-typeset .admonition.warning > .admonition-title {
+  background: rgba(249, 168, 37, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+   Botones
+   -------------------------------------------------------------------------- */
+.ludatam-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--ludatam-font-body);
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.015em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.ludatam-button:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.ludatam-button--primary {
+  background: var(--ludatam-pink-700);
+  box-shadow: var(--ludatam-glow-pink);
+  color: var(--ludatam-white);
+}
+
+.ludatam-button--primary:hover,
+.ludatam-button--primary:focus-visible {
+  background: var(--ludatam-pink-600);
+  color: var(--ludatam-white);
+}
+
+.ludatam-button--ghost {
+  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ludatam-white);
+}
+
+.ludatam-button--ghost:hover,
+.ludatam-button--ghost:focus-visible {
+  background: var(--ludatam-white);
+  color: var(--ludatam-indigo-900);
+}
+
+.ludatam-button--outline {
+  border-color: var(--ludatam-border-strong);
+  background: var(--ludatam-white);
+  color: var(--ludatam-indigo-700);
+}
+
+.ludatam-button--outline:hover,
+.ludatam-button--outline:focus-visible {
+  border-color: var(--ludatam-pink-600);
+  color: var(--ludatam-pink-700);
+}
+
+.ludatam-button:focus-visible,
+.ludatam-tile:focus-visible,
+.ludatam-card a:focus-visible,
+.ludatam-nav__link:focus-visible,
+.ludatam-nav__sublink:focus-visible {
+  outline: 2px solid var(--ludatam-pink-600);
+  outline-offset: 3px;
+}
+
+/* Los enlaces dentro del contenido heredan un color de enlace con más
+   especificidad que .ludatam-button; se refuerza el color de los botones. */
+.md-typeset a.ludatam-button {
+  text-decoration: none;
+}
+
+.md-typeset a.ludatam-button--primary,
+.md-typeset a.ludatam-button--ghost {
+  color: var(--ludatam-white);
+}
+
+.md-typeset a.ludatam-button--ghost:hover {
+  color: var(--ludatam-indigo-900);
+}
+
+.md-typeset a.ludatam-button--outline {
+  color: var(--ludatam-indigo-700);
+}
+
+.md-typeset a.ludatam-button--outline:hover {
+  color: var(--ludatam-pink-700);
+}
+
+/* --------------------------------------------------------------------------
+   Utilidades compartidas
+   -------------------------------------------------------------------------- */
+.ludatam-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.55rem;
+  color: var(--ludatam-pink-600);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.ludatam-eyebrow::before {
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  content: "";
+}
+
+.ludatam-lead {
+  max-width: 62ch;
+  margin: 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  line-height: 1.7;
+}
+
+.ludatam-home,
+.ludatam-page-hero,
+.ludatam-section,
+.ludatam-cta {
+  font-family: var(--ludatam-font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

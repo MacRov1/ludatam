@@ -1,0 +1,55 @@
+{#-
+  LUDATAM - pie institucional.
+  Ruta: theme_overrides/partials/footer.html (custom_dir de mkdocs.yml)
+  Relaciones: docs/assets/css/ludatam/*.css (estilos del footer)
+-#}
+<footer class="md-footer ludatam-footer">
+  <div class="ludatam-footer__main md-grid">
+    <div class="ludatam-footer__brand">
+      <a href="{{ 'index.html' | url }}" aria-label="{{ config.site_name }} — Inicio">
+        {% if config.theme.logo %}
+          <img src="{{ config.theme.logo | url }}" alt="" class="ludatam-footer__mark">
+        {% endif %}
+        <span>{{ config.site_name }}</span>
+      </a>
+      <p>Encuentro Latinoamericano de Educación y Cultura Lúdica.</p>
+      <p class="ludatam-footer__note">Sitio local. Los registros marcados como provisionales o de muestra no constituyen información oficial; los datos verificados citan su fuente.</p>
+    </div>
+
+    <nav class="ludatam-footer__col" aria-label="Secciones del sitio">
+      <p class="ludatam-footer__heading">Secciones</p>
+      <ul>
+        <li><a href="{{ 'presentacion/' | url }}">Presentación</a></li>
+        <li><a href="{{ 'catalogo-juegos/' | url }}">Juegos</a></li>
+        <li><a href="{{ 'actividades/' | url }}">Actividades</a></li>
+        <li><a href="{{ 'programacion/' | url }}">Programación</a></li>
+        <li><a href="{{ 'participantes/' | url }}">Participantes</a></li>
+        <li><a href="{{ 'conferencias/' | url }}">Conferencias</a></li>
+      </ul>
+    </nav>
+
+    <nav class="ludatam-footer__col" aria-label="Ediciones de LUDATAM">
+      <p class="ludatam-footer__heading">Ediciones</p>
+      <ul>
+        <li><a href="{{ 'ediciones-anteriores/' | url }}">Edición 0 · 2025</a></li>
+        <li><a href="{{ 'proxima-edicion/' | url }}">Próxima edición · junio de 2027</a></li>
+        <li><a href="{{ 'ediciones/' | url }}">Archivo de ediciones</a></li>
+        <li><a href="{{ 'novedades/' | url }}">Novedades</a></li>
+      </ul>
+    </nav>
+
+    <nav class="ludatam-footer__col" aria-label="Información de LUDATAM">
+      <p class="ludatam-footer__heading">Información</p>
+      <ul>
+        <li><a href="{{ 'contacto/' | url }}">Contacto</a></li>
+        <li><a href="{{ 'admin/' | url }}#/" target="_blank" rel="noopener noreferrer">Administración</a></li>
+        <li><a href="{{ 'index.html' | url }}">Inicio</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="ludatam-footer__bottom md-grid">
+    <p>{{ config.copyright }}</p>
+    <p>Próxima edición · fecha junio de 2027</p>
+  </div>
+</footer>

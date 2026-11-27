@@ -1,0 +1,586 @@
+/* ==========================================================================
+   LUDATAM · Componentes
+   Ruta: docs/assets/css/ludatam/components.css (importado por ludatam.css)
+   Tarjetas, botones, avisos, filtros y componentes reutilizables. Importado por ludatam.css.
+   Tarjetas, catálogos, filtros, fichas, paneles y estados.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Avisos
+   -------------------------------------------------------------------------- */
+.ludatam-notice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin: 1rem 0 1.6rem;
+  padding: 0.95rem 1.1rem;
+  border-left: 4px solid var(--ludatam-amber-400);
+  border-radius: var(--ludatam-radius-sm);
+  background: var(--ludatam-amber-50);
+  box-shadow: var(--ludatam-shadow-sm);
+  color: var(--ludatam-amber-strong);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.ludatam-notice::before {
+  display: grid;
+  flex: 0 0 1.35rem;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--ludatam-amber-400);
+  color: var(--ludatam-amber-icon);
+  content: "!";
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.ludatam-notice strong {
+  color: var(--ludatam-amber-strong-2);
+}
+
+/* Aviso de ficha no publicada (sin verificación documental). */
+.ludatam-notice--hidden {
+  border-left-color: var(--ludatam-status-error);
+  background: var(--ludatam-status-off);
+  color: var(--ludatam-ink-soft);
+}
+
+.ludatam-notice--hidden::before {
+  background: var(--ludatam-status-error);
+  color: var(--ludatam-white);
+  content: "×";
+  font-size: 0.85rem;
+}
+
+.ludatam-notice--hidden strong {
+  color: var(--ludatam-ink);
+}
+
+/* Nota de fuente verificable de un registro (distinta de los avisos). */
+.ludatam-source {
+  margin: 0.4rem 0 1.5rem;
+  padding: 0.55rem 0.85rem;
+  border-left: 3px solid var(--ludatam-indigo-600);
+  border-radius: var(--ludatam-radius-sm);
+  background: var(--ludatam-indigo-50);
+  color: var(--ludatam-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.ludatam-source a {
+  color: var(--ludatam-indigo-700);
+  font-weight: 650;
+}
+
+/* --------------------------------------------------------------------------
+   Catálogo y filtros
+   -------------------------------------------------------------------------- */
+.ludatam-catalog {
+  margin-top: 2.4rem;
+}
+
+.ludatam-catalog > h2 {
+  margin-top: 0;
+}
+
+.ludatam-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin-bottom: 1.4rem;
+  padding: var(--space-4);
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius);
+  background: var(--ludatam-gradient-page);
+  box-shadow: var(--ludatam-shadow-sm);
+}
+
+.ludatam-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  color: var(--ludatam-muted);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ludatam-filters select,
+.ludatam-filters input[type="search"] {
+  min-width: 10rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--ludatam-border-strong);
+  border-radius: 0.45rem;
+  background: var(--ludatam-white);
+  color: var(--ludatam-ink);
+  font-family: var(--ludatam-font-body);
+  font-size: 0.8rem;
+  letter-spacing: normal;
+  text-transform: none;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.ludatam-filters input[type="search"] {
+  min-width: 15rem;
+}
+
+.ludatam-filters select:focus,
+.ludatam-filters input[type="search"]:focus {
+  border-color: var(--ludatam-indigo-600);
+  box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.12);
+  outline: none;
+}
+
+.ludatam-reset {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--ludatam-indigo-600);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ludatam-indigo-700);
+  font-family: var(--ludatam-font-body);
+  font-size: 0.72rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.ludatam-reset:hover {
+  background: var(--ludatam-indigo-600);
+  color: var(--ludatam-white);
+  transform: translateY(-1px);
+}
+
+.ludatam-count {
+  margin-left: auto;
+  color: var(--ludatam-muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.ludatam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+  gap: var(--space-3);
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas de catálogo
+   -------------------------------------------------------------------------- */
+.ludatam-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  overflow: hidden;
+  padding: var(--space-4);
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius);
+  background: var(--ludatam-surface);
+  box-shadow: var(--ludatam-shadow-sm);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ludatam-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: var(--ludatam-gradient);
+  content: "";
+  opacity: 0.95;
+}
+
+.ludatam-card[data-provisional="true"]::before {
+  background: var(--ludatam-gradient-warm);
+}
+
+.ludatam-card:hover {
+  border-color: var(--ludatam-border-strong);
+  box-shadow: var(--ludatam-shadow);
+  transform: translateY(-4px);
+}
+
+.ludatam-card[hidden] {
+  display: none;
+}
+
+.ludatam-card__eyebrow {
+  margin-top: 0.25rem;
+  color: var(--ludatam-pink-600);
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.ludatam-card h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.32;
+}
+
+.ludatam-card h3 a {
+  color: var(--ludatam-indigo-800);
+  text-decoration: none;
+}
+
+.ludatam-card h3 a:hover {
+  color: var(--ludatam-pink-600);
+  text-decoration: none;
+}
+
+.ludatam-card__flag {
+  align-self: flex-start;
+  padding: 0.18rem 0.45rem;
+  border: 1px solid var(--ludatam-amber-border);
+  border-radius: 999px;
+  background: var(--ludatam-amber-50);
+  color: var(--ludatam-amber-text);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ludatam-meta {
+  margin: 0;
+  color: var(--ludatam-muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.ludatam-summary {
+  margin: 0;
+  color: var(--ludatam-ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.ludatam-link {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  color: var(--ludatam-pink-700);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.ludatam-link:hover {
+  color: var(--ludatam-indigo-800);
+  text-decoration: none;
+}
+
+.ludatam-empty {
+  margin-top: 1rem;
+  padding: 1.1rem;
+  border: 1px dashed var(--ludatam-border-strong);
+  border-radius: var(--ludatam-radius);
+  background: var(--ludatam-surface-alt);
+  color: var(--ludatam-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Fichas: datos y relaciones
+   -------------------------------------------------------------------------- */
+.ludatam-facts,
+.ludatam-relations {
+  margin: 2rem 0 0;
+  padding: var(--space-4);
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius);
+  background: var(--ludatam-gradient-soft);
+  box-shadow: var(--ludatam-shadow-sm);
+}
+
+.ludatam-facts h2,
+.ludatam-relations h2 {
+  margin: 0 0 0.9rem;
+  color: var(--ludatam-pink-600);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.ludatam-facts dl,
+.ludatam-relations dl {
+  display: grid;
+  grid-template-columns: minmax(7rem, 28%) 1fr;
+  gap: 0.55rem 1rem;
+  margin: 0;
+}
+
+.ludatam-facts dt,
+.ludatam-relations dt {
+  color: var(--ludatam-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ludatam-facts dd,
+.ludatam-relations dd {
+  margin: 0;
+  color: var(--ludatam-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.ludatam-facts ul,
+.ludatam-relations ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.ludatam-relations dd ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ludatam-relations dd li a {
+  display: inline-flex;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--ludatam-indigo-100);
+  border-radius: 999px;
+  background: var(--ludatam-indigo-50);
+  color: var(--ludatam-indigo-800);
+  font-size: 0.7rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.ludatam-relations dd li a:hover {
+  border-color: var(--ludatam-pink-100);
+  background: var(--ludatam-pink-100);
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Bloques de contenido reutilizables
+   -------------------------------------------------------------------------- */
+.ludatam-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.8rem;
+  margin: 1.1rem 0 1.6rem;
+}
+
+.ludatam-info-card {
+  padding: var(--space-3);
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius-sm);
+  background: var(--ludatam-gradient-soft);
+  box-shadow: var(--ludatam-shadow-sm);
+}
+
+.ludatam-info-card span {
+  display: block;
+  color: var(--ludatam-muted);
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ludatam-info-card strong {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ludatam-ink);
+  font-family: var(--ludatam-font-display);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.ludatam-value-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.1rem 0 1.6rem;
+}
+
+.ludatam-value-card {
+  position: relative;
+  padding: var(--space-4);
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius);
+  background: var(--ludatam-white);
+  box-shadow: var(--ludatam-shadow-sm);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ludatam-value-card:hover {
+  box-shadow: var(--ludatam-shadow);
+  transform: translateY(-3px);
+}
+
+.ludatam-value-card__number {
+  color: var(--ludatam-pink-600);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.ludatam-value-card h3 {
+  margin: 0.35rem 0 0.35rem;
+  color: var(--ludatam-indigo-900);
+  font-size: 1rem;
+}
+
+.ludatam-value-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.ludatam-panel {
+  margin: 1.2rem 0 1.6rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius);
+  background: var(--ludatam-white);
+  box-shadow: var(--ludatam-shadow-sm);
+}
+
+.ludatam-panel--muted {
+  background: var(--ludatam-surface-alt);
+}
+
+.ludatam-panel h3 {
+  margin-top: 0;
+  color: var(--ludatam-indigo-900);
+}
+
+.ludatam-panel ul {
+  margin-bottom: 0;
+}
+
+.ludatam-highlight {
+  margin: 1.2rem 0 1.6rem;
+  padding: var(--space-4);
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius);
+  background: var(--ludatam-gradient-page);
+  box-shadow: var(--ludatam-shadow-sm);
+}
+
+.ludatam-highlight__date {
+  margin: 0.15rem 0 0.45rem;
+  color: var(--ludatam-indigo-800);
+  font-family: var(--ludatam-font-display);
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  font-weight: 850;
+  line-height: 1.15;
+}
+
+.ludatam-highlight p:last-child {
+  margin-bottom: 0;
+}
+
+.ludatam-steps {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1rem 0 1.6rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: ludatam-step;
+}
+
+.ludatam-steps li {
+  position: relative;
+  padding-left: 2.5rem;
+  color: var(--ludatam-ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  counter-increment: ludatam-step;
+}
+
+.ludatam-steps li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: var(--ludatam-indigo-100);
+  color: var(--ludatam-indigo-800);
+  content: counter(ludatam-step);
+  font-size: 0.68rem;
+  font-weight: 850;
+}
+
+/* --------------------------------------------------------------------------
+   Imágenes y estados
+   -------------------------------------------------------------------------- */
+.md-typeset img {
+  max-width: 100%;
+  height: auto;
+}
+
+.md-typeset img.ludatam-figure {
+  border-radius: var(--ludatam-radius);
+  box-shadow: var(--ludatam-shadow);
+}
+
+.ludatam-img-missing {
+  display: block;
+  padding: 1.1rem;
+  border: 1px dashed var(--ludatam-border-strong);
+  border-radius: var(--ludatam-radius-sm);
+  background: var(--ludatam-surface-alt);
+  color: var(--ludatam-muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.ludatam-error {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vw, 5rem) 1rem;
+  text-align: center;
+}
+
+.ludatam-error h1 {
+  margin: 0.2rem 0 0.8rem;
+  color: var(--ludatam-indigo-900);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.ludatam-error p {
+  margin-bottom: 1.5rem;
+  color: var(--ludatam-muted);
+}
+
+.ludatam-error__art {
+  display: block;
+  width: min(22rem, 82%);
+  height: auto;
+  margin: 0.25rem auto 0;
+}

@@ -1,0 +1,674 @@
+/* ==========================================================================
+   LUDATAM · Páginas
+   Ruta: docs/assets/css/ludatam/pages.css (importado por ludatam.css)
+   Portada, héroes, secciones, cronograma y llamadas a la acción. Importado por ludatam.css.
+   Portada, héroes, secciones, tarjetas destacadas y llamadas a la acción.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Portada
+   -------------------------------------------------------------------------- */
+.ludatam-home {
+  margin-top: -0.4rem;
+}
+
+.ludatam-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.92fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: var(--ludatam-radius-lg);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(240, 98, 146, 0.28) 0, transparent 34%),
+    radial-gradient(circle at 8% 92%, rgba(92, 107, 192, 0.35) 0, transparent 38%),
+    var(--ludatam-gradient);
+  box-shadow: var(--ludatam-shadow-lg);
+  color: var(--ludatam-white);
+}
+
+.ludatam-hero::before,
+.ludatam-hero::after {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.ludatam-hero::before {
+  top: -9rem;
+  right: -6rem;
+  width: 24rem;
+  height: 24rem;
+}
+
+.ludatam-hero::after {
+  bottom: -12rem;
+  left: -7rem;
+  width: 28rem;
+  height: 28rem;
+}
+
+.ludatam-hero__content,
+.ludatam-hero__visual {
+  position: relative;
+  z-index: 1;
+}
+
+.ludatam-hero__visual {
+  transform-origin: 50% 60%;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ludatam-hero__visual {
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+.ludatam-hero .ludatam-eyebrow {
+  color: var(--ludatam-pink-hero);
+}
+
+.ludatam-hero h1 {
+  max-width: 14ch;
+  margin: 0.3rem 0 1rem;
+  color: var(--ludatam-white);
+  font-size: clamp(2.2rem, 5.3vw, 4.2rem);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.ludatam-hero h1 span {
+  color: var(--ludatam-pink-hero);
+}
+
+.ludatam-hero__lead {
+  max-width: 48ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  line-height: 1.7;
+}
+
+.ludatam-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.6rem;
+}
+
+.ludatam-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ludatam-hero__facts li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding-right: 1.5rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ludatam-hero__facts li:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.ludatam-hero__facts strong {
+  color: var(--ludatam-white);
+  font-family: var(--ludatam-font-display);
+  font-size: 1.35rem;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.ludatam-hero__facts span {
+  max-width: 16rem;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.64rem;
+  line-height: 1.45;
+}
+
+.ludatam-hero__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 35px rgba(5, 10, 40, 0.35));
+}
+
+/* --------------------------------------------------------------------------
+   Secciones de la portada
+   -------------------------------------------------------------------------- */
+.ludatam-section {
+  margin: 2.6rem 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.ludatam-section--tinted {
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius-lg);
+  background:
+    radial-gradient(circle at 100% 0, rgba(232, 234, 246, 0.8) 0, transparent 34%),
+    var(--ludatam-surface-alt);
+}
+
+.ludatam-section--dark {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ludatam-radius-lg);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(216, 27, 96, 0.28) 0, transparent 34%),
+    var(--ludatam-gradient);
+  box-shadow: var(--ludatam-shadow);
+  color: var(--ludatam-white);
+}
+
+.ludatam-section--dark::after {
+  position: absolute;
+  right: -6rem;
+  bottom: -8rem;
+  width: 20rem;
+  height: 20rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.ludatam-section__intro {
+  max-width: 52rem;
+  margin-bottom: 1.5rem;
+}
+
+.ludatam-section__intro h2 {
+  margin: 0 0 0.65rem;
+  color: var(--ludatam-ink);
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.ludatam-section__intro p:last-child {
+  margin-bottom: 0;
+  color: var(--ludatam-ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.ludatam-section--dark .ludatam-section__intro h2,
+.ludatam-section--dark .ludatam-section__intro p:last-child {
+  color: var(--ludatam-white);
+}
+
+.ludatam-section--dark .ludatam-section__intro p:last-child {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.ludatam-section--dark .ludatam-eyebrow {
+  color: var(--ludatam-pink-hero);
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas destacadas
+   -------------------------------------------------------------------------- */
+.ludatam-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.ludatam-feature-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ludatam-feature-card {
+  padding: 1.3rem;
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius);
+  background: var(--ludatam-white);
+  box-shadow: var(--ludatam-shadow-sm);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ludatam-feature-card:hover {
+  border-color: var(--ludatam-border-strong);
+  box-shadow: var(--ludatam-shadow);
+  transform: translateY(-3px);
+}
+
+.ludatam-feature-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-bottom: 0.85rem;
+  border-radius: 0.6rem;
+  background: var(--ludatam-gradient);
+  color: var(--ludatam-white);
+}
+
+.ludatam-feature-card__icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.ludatam-feature-card h3 {
+  margin: 0 0 0.35rem;
+  color: var(--ludatam-indigo-900);
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+.ludatam-feature-card p {
+  margin: 0;
+  color: var(--ludatam-muted);
+  font-size: 0.79rem;
+  line-height: 1.65;
+}
+
+.ludatam-section--dark .ludatam-feature-card {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.ludatam-section--dark .ludatam-feature-card h3 {
+  color: var(--ludatam-white);
+}
+
+.ludatam-section--dark .ludatam-feature-card p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* --------------------------------------------------------------------------
+   mosaico de secciones
+   -------------------------------------------------------------------------- */
+.ludatam-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.ludatam-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 10.5rem;
+  overflow: hidden;
+  padding: 1.3rem;
+  border: 1px solid var(--ludatam-border);
+  border-radius: var(--ludatam-radius);
+  background: var(--ludatam-white);
+  box-shadow: var(--ludatam-shadow-sm);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ludatam-tile::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--ludatam-gradient-pink);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.ludatam-tile:hover {
+  border-color: var(--ludatam-border-strong);
+  box-shadow: var(--ludatam-shadow);
+  color: inherit;
+  text-decoration: none;
+  transform: translateY(-4px);
+}
+
+.ludatam-tile:hover::after {
+  transform: scaleX(1);
+}
+
+.ludatam-tile__index {
+  color: var(--ludatam-pink-600);
+  font-size: 0.6rem;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+}
+
+.ludatam-tile h3 {
+  margin: 0.55rem 0 0.35rem;
+  color: var(--ludatam-indigo-900);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.ludatam-tile p {
+  margin: 0;
+  color: var(--ludatam-muted);
+  font-size: 0.77rem;
+  line-height: 1.6;
+}
+
+.ludatam-tile__arrow {
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--ludatam-indigo-700);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+/* --------------------------------------------------------------------------
+   Línea de tiempo
+   -------------------------------------------------------------------------- */
+.ludatam-timeline {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.ludatam-timeline__item {
+  display: grid;
+  grid-template-columns: 4.8rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1.05rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--ludatam-radius);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.ludatam-timeline__year {
+  color: var(--ludatam-pink-hero);
+  font-family: var(--ludatam-font-display);
+  font-size: 1.35rem;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.ludatam-timeline__item h3 {
+  margin: 0 0 0.2rem;
+  color: var(--ludatam-white);
+  font-size: 0.95rem;
+}
+
+.ludatam-timeline__item p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+/* Bloque destacado de la próxima edición */
+.ludatam-timeline__item--next {
+  position: relative;
+  padding: 1.35rem 1.5rem;
+  border-color: rgba(240, 98, 146, 0.45);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 30px rgba(216, 27, 96, 0.22);
+  animation: ludatam-next-float 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ludatam-timeline__item--next .ludatam-timeline__year {
+  font-size: 1.6rem;
+}
+
+.ludatam-timeline__item--next h3 {
+  font-size: 1.05rem;
+}
+
+.ludatam-timeline__item--next p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ludatam-timeline__badge {
+  position: absolute;
+  top: 0.85rem;
+  right: 1rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: var(--ludatam-pink-600, #ec407a);
+  color: var(--ludatam-white, #ffffff);
+  font-family: var(--ludatam-font-display, "Inter", system-ui, sans-serif);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(216, 27, 96, 0.35);
+}
+
+@keyframes ludatam-next-float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ludatam-timeline__item--next {
+    animation: none;
+    transform: none;
+  }
+}
+
+.ludatam-timeline--light .ludatam-timeline__item {
+  border-color: var(--ludatam-border);
+  background: var(--ludatam-white);
+  box-shadow: var(--ludatam-shadow-sm);
+}
+
+.ludatam-timeline--light .ludatam-timeline__year {
+  color: var(--ludatam-pink-600);
+}
+
+.ludatam-timeline--light .ludatam-timeline__item h3 {
+  color: var(--ludatam-indigo-900);
+}
+
+.ludatam-timeline--light .ludatam-timeline__item p {
+  color: var(--ludatam-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Llamada a la acción
+   -------------------------------------------------------------------------- */
+.ludatam-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 2.6rem 0 1rem;
+  padding: clamp(1.5rem, 4vw, 2.6rem);
+  border-radius: var(--ludatam-radius-lg);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.2) 0, transparent 30%),
+    var(--ludatam-gradient-pink);
+  box-shadow: var(--ludatam-shadow);
+  color: var(--ludatam-white);
+}
+
+.ludatam-cta > div:first-child {
+  max-width: 44rem;
+}
+
+.ludatam-cta h2 {
+  margin: 0 0 0.55rem;
+  color: var(--ludatam-white);
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.ludatam-cta p:last-child {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.83rem;
+  line-height: 1.65;
+}
+
+.ludatam-cta .ludatam-eyebrow {
+  color: var(--ludatam-pink-soft);
+}
+
+.ludatam-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ludatam-cta .ludatam-button--ghost {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   Héroe de páginas internas
+   -------------------------------------------------------------------------- */
+.ludatam-page-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 2.2rem;
+  padding: clamp(1.8rem, 4vw, 3rem);
+  border-radius: var(--ludatam-radius-lg);
+  background: var(--ludatam-gradient);
+  box-shadow: var(--ludatam-shadow);
+  color: var(--ludatam-white);
+}
+
+.ludatam-page-hero::before,
+.ludatam-page-hero::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.ludatam-page-hero::before {
+  top: -7rem;
+  right: -4rem;
+  width: 18rem;
+  height: 18rem;
+  background: rgba(240, 98, 146, 0.3);
+  filter: blur(2px);
+}
+
+.ludatam-page-hero::after {
+  bottom: -9rem;
+  left: 18%;
+  width: 16rem;
+  height: 16rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ludatam-page-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ludatam-page-hero .ludatam-eyebrow {
+  color: var(--ludatam-pink-hero);
+}
+
+.ludatam-page-hero h1 {
+  max-width: 24ch;
+  margin: 0.25rem 0 0.75rem;
+  color: var(--ludatam-white);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.ludatam-page-hero .ludatam-lead {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ludatam-hero__flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1.1rem 0 0;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.6rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Estado editorial: histórico verificado (fuente institucional). */
+.ludatam-hero__flag--hist {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--ludatam-status-ok);
+}
+
+/* Estado editorial: pendiente de confirmación (sin fuente oficial aún). */
+.ludatam-hero__flag--pend {
+  border-color: rgba(147, 197, 253, 0.55);
+  background: rgba(147, 197, 253, 0.16);
+  color: #bfdbfe;
+}
+
+.ludatam-page-hero--editions {
+  background: var(--ludatam-gradient-hero-1);
+}
+
+.ludatam-page-hero--next {
+  background: var(--ludatam-gradient-hero-2);
+}
+
+.ludatam-page-hero--games {
+  background: var(--ludatam-gradient-hero-1);
+}
+
+.ludatam-page-hero--activities {
+  background: var(--ludatam-gradient-hero-2);
+}
+
+.ludatam-page-hero--participants {
+  background: var(--ludatam-gradient-hero-3);
+}
+
+.ludatam-page-hero--conferences {
+  background: var(--ludatam-gradient-hero-2);
+}
+
+.ludatam-page-hero--news {
+  background: var(--ludatam-gradient-hero-3);
+}
+
+.ludatam-page-hero--contact {
+  background: var(--ludatam-gradient-hero-1);
+}
+
+/* --------------------------------------------------------------------------
+   Movimiento
+   Solo transiciones sutiles (hover/foco). El contenido nunca espera a la
+   animación para ser legible.
+   -------------------------------------------------------------------------- */

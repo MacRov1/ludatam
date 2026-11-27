@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>LUDATAM - Administración de contenidos</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f5f5f5;
+    }
+    .ludatam-admin-fallback {
+      max-width: 38rem;
+      margin: 3rem auto;
+      padding: 1.5rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 0.5rem;
+      background: #fff;
+      color: #424242;
+      line-height: 1.6;
+    }
+    .ludatam-admin-fallback h1 {
+      margin-top: 0;
+      color: #3949ab;
+      font-size: 1.35rem;
+    }
+    .ludatam-admin-fallback code {
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.2rem;
+      background: #f5f5f5;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <!-- Carga local del CMS: no se utilizan CDN ni servicios externos. -->
+  <script src="./dist/decap-cms.js"></script>
+  <noscript>
+    <div class="ludatam-admin-fallback">
+      <h1>Administración de LUDATAM</h1>
+      <p>Este panel requiere JavaScript para funcionar.</p>
+    </div>
+  </noscript>
+</body>
+</html>

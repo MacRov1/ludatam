@@ -1,0 +1,272 @@
+/* ==========================================================================
+   LUDATAM · Responsive
+   Ruta: docs/assets/css/ludatam/responsive.css (importado por ludatam.css)
+   Ajustes responsive para móvil y tablet. Importado por ludatam.css.
+   Ajustes para 1280, 1024, 768, 480 y 390 px, además de impresión.
+   ========================================================================== */
+
+@media screen and (max-width: 92em) {
+  .ludatam-header__inner {
+    gap: 0.2rem;
+    padding: 0 0.5rem;
+  }
+
+  .ludatam-brand {
+    gap: 0.4rem;
+  }
+
+  .ludatam-brand__text strong {
+    font-size: 0.88rem;
+    letter-spacing: 0.09em;
+  }
+
+  .ludatam-brand__text small {
+    display: none;
+  }
+
+  .ludatam-nav__link {
+    padding: 0.45rem 0.4rem;
+    font-size: 0.66rem;
+    letter-spacing: 0;
+    gap: 0.2rem;
+  }
+
+  .ludatam-header__actions {
+    margin-left: 0.15rem;
+  }
+}
+
+@media screen and (max-width: 80em) {
+  .ludatam-nav__link {
+    padding-right: 0.36rem;
+    padding-left: 0.36rem;
+    font-size: 0.64rem;
+  }
+
+  .ludatam-brand__text small {
+    display: none;
+  }
+
+  .ludatam-footer__main {
+    grid-template-columns: minmax(13rem, 1.4fr) repeat(3, minmax(7rem, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media screen and (max-width: 76.234375em) {
+  .ludatam-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.8fr);
+  }
+
+  .ludatam-footer__main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .ludatam-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (max-width: 60em) {
+  .ludatam-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ludatam-hero__visual {
+    order: -1;
+    max-width: 26rem;
+    margin: 0 auto;
+  }
+
+  .ludatam-hero h1 {
+    max-width: 18ch;
+  }
+
+  .ludatam-feature-grid--three,
+  .ludatam-tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ludatam-value-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ludatam-cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media screen and (max-width: 44.9375em) {
+  .ludatam-header__inner {
+    gap: 0.2rem;
+  }
+
+  .ludatam-brand__mark {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .ludatam-brand__text strong {
+    font-size: 0.92rem;
+  }
+
+  .ludatam-hero {
+    padding: 1.5rem;
+    border-radius: var(--ludatam-radius);
+  }
+
+  .ludatam-hero h1 {
+    max-width: none;
+    font-size: clamp(2rem, 10vw, 2.8rem);
+  }
+
+  .ludatam-hero__facts {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .ludatam-hero__facts li {
+    padding: 0;
+    border: 0;
+  }
+
+  .ludatam-section {
+    margin: 1.8rem 0;
+    padding: 1.25rem;
+    border-radius: var(--ludatam-radius);
+  }
+
+  .ludatam-feature-grid,
+  .ludatam-feature-grid--three,
+  .ludatam-tile-grid,
+  .ludatam-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ludatam-tile {
+    min-height: 0;
+  }
+
+  .ludatam-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ludatam-filters select,
+  .ludatam-filters input[type="search"] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ludatam-count {
+    margin-left: 0;
+    text-align: right;
+  }
+
+  .ludatam-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ludatam-facts dl,
+  .ludatam-relations dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
+  .ludatam-facts dd,
+  .ludatam-relations dd {
+    margin-bottom: 0.55rem;
+  }
+
+  .ludatam-timeline__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+
+  .ludatam-timeline__item--next {
+    padding: 1.1rem 1.15rem;
+  }
+
+  .ludatam-timeline__item--next .ludatam-timeline__badge {
+    position: static;
+    display: inline-block;
+    margin-top: 0.5rem;
+    align-self: flex-start;
+  }
+
+  .ludatam-page-hero {
+    padding: 1.5rem;
+    border-radius: var(--ludatam-radius);
+  }
+
+  .ludatam-footer__main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .ludatam-footer__brand {
+    grid-column: auto;
+  }
+
+  .ludatam-footer__bottom {
+    flex-direction: column;
+  }
+}
+
+@media screen and (max-width: 30em) {
+  .ludatam-brand {
+    gap: 0.45rem;
+  }
+
+  .ludatam-brand__text strong {
+    font-size: 0.82rem;
+    letter-spacing: 0.09em;
+  }
+
+  .ludatam-header__actions {
+    margin-left: 0;
+  }
+
+  .ludatam-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ludatam-button {
+    width: 100%;
+  }
+
+  .ludatam-cta__actions {
+    width: 100%;
+  }
+}
+
+@media print {
+  .ludatam-header,
+  .ludatam-footer,
+  .ludatam-nav,
+  .ludatam-hero__visual,
+  .md-top,
+  .md-search {
+    display: none !important;
+  }
+
+  .md-main__inner,
+  .md-content,
+  .md-content__inner {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ludatam-hero,
+  .ludatam-page-hero,
+  .ludatam-section,
+  .ludatam-cta,
+  .ludatam-card,
+  .ludatam-feature-card {
+    box-shadow: none !important;
+  }
+}

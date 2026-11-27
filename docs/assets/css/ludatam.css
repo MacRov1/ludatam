@@ -1,0 +1,14 @@
+/* ==========================================================================
+   LUDATAM · Punto de entrada de estilos
+   Ruta: docs/assets/css/ludatam.css (cargado desde mkdocs.yml extra_css)
+   El CSS está organizado en módulos dentro de assets/css/ludatam/.
+   Este archivo solo reúne los módulos en orden de cascada.
+   Relaciones: docs/assets/css/ludatam/*.css (módulos importados)
+   ========================================================================== */
+
+@import url("ludatam/base.css");
+@import url("ludatam/navigation.css");
+@import url("ludatam/components.css");
+@import url("ludatam/pages.css");
+@import url("ludatam/responsive.css");
+@import url("ludatam/schedule.css");
