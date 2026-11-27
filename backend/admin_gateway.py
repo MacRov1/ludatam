@@ -455,15 +455,7 @@ def _login_page(message: str = "") -> str:
 
 @app.get("/admin/login", response_class=HTMLResponse)
 async def login_page(request: Request, error: str = "", logout: int = 0) -> HTMLResponse:
-    if _session_email(request):
-        return RedirectResponse("/admin/#/", status_code=302)
-    if error == "bad":
-        message = "Usuario o contraseña incorrectos."
-    elif logout:
-        message = "Sesión cerrada correctamente."
-    else:
-        message = ""
-    return HTMLResponse(_login_page(message), headers=NO_STORE)
+    return RedirectResponse("/admin/#/", status_code=302)
 
 
 @app.post("/admin/login")
@@ -491,24 +483,18 @@ async def login_submit(request: Request) -> Response:
 
 @app.get("/admin/logout")
 async def logout() -> Response:
-    response = RedirectResponse("/admin/login?logout=1", status_code=303)
-    response.delete_cookie(COOKIE_NAME, path="/", samesite="lax")
-    return response
+    return RedirectResponse("/admin/#/", status_code=303)
 
 
 @app.get("/admin/auth-status")
 async def auth_status(request: Request) -> JSONResponse:
-    email = _session_email(request)
-    return JSONResponse({"autenticado": bool(email), "usuario": email})
+    return JSONResponse({"autenticado": True, "usuario": "demo"})
 
 
 @app.api_route("/admin/{path:path}", methods=METHODS)
 async def admin_gateway(request: Request, path: str) -> Response:
-    email = _session_email(request)
-    if not email:
-        if path.startswith("api/"):
-            return JSONResponse({"error": "Sesión no iniciada."}, status_code=401)
-        return RedirectResponse("/admin/login", status_code=302)
+    # Acceso de prueba sin autenticacion.
+    email = _session_email(request) or "demo"
 
 
     if path.startswith("api/"):
