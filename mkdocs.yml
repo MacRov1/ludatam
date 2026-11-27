@@ -1,6 +1,5 @@
 site_name: LUDATAM
-# PENDIENTE: actualizar al dominio real de Netlify cuando se conozca la URL de produccion.
-site_url: http://127.0.0.1:8000/
+site_url: https://luminous-taffy-92a695.netlify.app/
 site_description: Encuentro Latinoamericano de Educación y Cultura Lúdica
 site_author: LUDATAM
 copyright: LUDATAM · Encuentro Latinoamericano de Educación y Cultura Lúdica
