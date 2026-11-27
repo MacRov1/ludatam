@@ -4,3 +4,6 @@ pyyaml
 mkdocs-extrafiles
 fastapi
 uvicorn
+bcrypt
+sqlalchemy
+python-multipart

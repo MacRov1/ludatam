@@ -66,8 +66,6 @@ plugins:
           dest: actividades/
         - src: content/novedades/**
           dest: novedades/
-        - src: admin/config.yml
-          dest: admin/config.yml
 
 hooks:
   - hooks/ludatam.py

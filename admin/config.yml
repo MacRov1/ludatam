@@ -1,15 +1,6 @@
-# Decap CMS - configuración local de LUDATAM
-# Backend proxy local: lee y escribe archivos en disco mediante `npx decap-server`.
-# No interviene ningún repositorio remoto ni servicio externo.
+# Esquema de contenidos de LUDATAM.
+# Utilizado por el administrador propio y por el validador de contenidos.
 
-# Acceso de prueba sin autenticacion: backend de prueba de Decap CMS.
-# No requiere login, OAuth, Netlify Identity ni Decap Turbo.
-# Los cambios se guardan en el navegador durante la sesion de prueba.
-backend:
-  name: test-repo
-
-# Backend alojado: Decap Turbo (turbo-github). No requiere gateway ni decap-server locales.
-# PENDIENTE: reemplazar turbo_site_id por el UUID real del sitio creado en Decap Turbo.
 
 # Interfaz del panel administrativo en español.
 locale: es

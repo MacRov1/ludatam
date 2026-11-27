@@ -7,42 +7,352 @@
   <title>LUDATAM - Administración de contenidos</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <style>
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: #f5f5f5;
-    }
-    .ludatam-admin-fallback {
-      max-width: 38rem;
-      margin: 3rem auto;
-      padding: 1.5rem;
-      border: 1px solid #e0e0e0;
-      border-radius: 0.5rem;
-      background: #fff;
-      color: #424242;
-      line-height: 1.6;
-    }
-    .ludatam-admin-fallback h1 {
-      margin-top: 0;
-      color: #3949ab;
-      font-size: 1.35rem;
-    }
-    .ludatam-admin-fallback code {
-      padding: 0.1rem 0.3rem;
-      border-radius: 0.2rem;
-      background: #f5f5f5;
-      font-size: 0.9em;
-    }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#f5f5f5; color:#212121; }
+    .layout { display:grid; grid-template-columns: 260px 1fr; min-height:100vh; }
+    .sidebar { background:#3949ab; color:#fff; padding:1rem; }
+    .sidebar h1 { font-size:1.2rem; margin:0 0 1rem; }
+    .sidebar button, .sidebar a { color:#fff; background:none; border:0; cursor:pointer; text-align:left; width:100%; padding:.5rem; border-radius:.3rem; }
+    .sidebar button:hover, .sidebar a:hover { background:rgba(255,255,255,.15); }
+    .main { padding:1.5rem; }
+    .card { background:#fff; border:1px solid #e0e0e0; border-radius:.5rem; padding:1rem; margin-bottom:1rem; }
+    label { display:block; margin:.75rem 0 .25rem; font-weight:600; font-size:.85rem; }
+    input, textarea, select { width:100%; box-sizing:border-box; padding:.6rem; border:1px solid #bdbdbd; border-radius:.35rem; font:inherit; }
+    textarea { min-height:6rem; }
+    button.primary { background:#3949ab; color:#fff; border:0; padding:.6rem 1rem; border-radius:.35rem; cursor:pointer; }
+    button.secondary { background:#e0e0e0; color:#212121; border:0; padding:.6rem 1rem; border-radius:.35rem; cursor:pointer; }
+    button.danger { background:#c62828; color:#fff; border:0; padding:.6rem 1rem; border-radius:.35rem; cursor:pointer; }
+    .row { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem; }
+    .login { max-width:24rem; margin:4rem auto; background:#fff; padding:2rem; border-radius:.75rem; border:1px solid #e0e0e0; }
+    .notice { padding:.7rem; border-radius:.35rem; margin:1rem 0; }
+    .notice.error { background:#ffebee; color:#b71c1c; }
+    .notice.success { background:#e8f5e9; color:#1b5e20; }
+    .list-item { padding:.5rem; border-bottom:1px solid #eee; cursor:pointer; }
+    .list-item:hover { background:#f5f5f5; }
+    @media (max-width:768px) { .layout { grid-template-columns:1fr; } .sidebar { position:sticky; top:0; } }
   </style>
 </head>
 <body>
-  <!-- Carga local del CMS: no se utilizan CDN ni servicios externos. -->
-  <script src="./dist/decap-cms.js"></script>
-  <noscript>
-    <div class="ludatam-admin-fallback">
-      <h1>Administración de LUDATAM</h1>
-      <p>Este panel requiere JavaScript para funcionar.</p>
-    </div>
-  </noscript>
+  <div id="app"></div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const API_BASE = params.get("api") || window.LUDATAM_API_BASE || "";
+    const app = document.getElementById("app");
+    let state = { collections: [], current: null, records: [], editing: null, schema: null };
+
+    function el(tag, attrs, children) {
+      const e = document.createElement(tag);
+      if (attrs) Object.keys(attrs).forEach(k => {
+        if (k === "class") e.className = attrs[k];
+        else if (k === "onclick") e.addEventListener("click", attrs[k]);
+        else e.setAttribute(k, attrs[k]);
+      });
+      if (children) children.forEach(c => e.appendChild(typeof c === "string" ? document.createTextNode(c) : c));
+      return e;
+    }
+
+    function getCookie(name) {
+      const m = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+      return m ? decodeURIComponent(m[2]) : "";
+    }
+    async function api(path, options) {
+      const opts = Object.assign({ credentials: "include", headers: { "Content-Type": "application/json" } }, options || {});
+      if (opts.method && opts.method !== "GET") {
+        opts.headers["X-CSRF-Token"] = getCookie("ludatam_csrf");
+      }
+      const res = await fetch(API_BASE + path, opts);
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(text || res.statusText);
+      }
+      return res.json();
+    }
+
+    async function checkAuth() {
+      try {
+        await api("/api/auth/me");
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function showLogin(error) {
+      app.innerHTML = "";
+      const box = el("div", { class: "login" });
+      box.appendChild(el("img", { src: "../assets/images/ludatam-logo.svg", alt: "LUDATAM", style: "width:4.5rem;margin:0 auto 1rem;display:block;" }));
+      box.appendChild(el("h1", null, ["Administración de LUDATAM"]));
+      if (error) box.appendChild(el("div", { class: "notice error" }, [error]));
+      const form = el("form");
+      const email = el("input", { type: "email", id: "email", required: "true", autocomplete: "username" });
+      const pass = el("input", { type: "password", id: "password", required: "true", autocomplete: "current-password" });
+      form.appendChild(el("label", { for: "email" }, ["Correo electrónico"]));
+      form.appendChild(email);
+      form.appendChild(el("label", { for: "password" }, ["Contraseña"]));
+      form.appendChild(pass);
+      const btn = el("button", { type: "submit", class: "primary" }, ["Iniciar sesión"]);
+      form.appendChild(btn);
+      form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        try {
+          await api("/api/auth/login", { method: "POST", body: JSON.stringify({ email: email.value, password: pass.value }) });
+          await init();
+        } catch (e) {
+          showLogin("Correo o contraseña incorrectos.");
+        }
+      });
+      box.appendChild(form);
+      app.appendChild(box);
+    }
+
+    async function loadSchema() {
+      const res = await api("/api/schema");
+      state.schema = res;
+      state.collections = res.collections || [];
+    }
+
+    async function loadRecords(collection) {
+      const res = await api("/api/collections/" + collection);
+      state.records = res.items || [];
+    }
+
+    function fieldInput(field, value, onChange) {
+      const widget = field.widget || "string";
+      let input;
+      if (widget === "text" || widget === "markdown") {
+        input = el("textarea", { id: field.name });
+      } else if (widget === "boolean") {
+        input = el("input", { type: "checkbox", id: field.name });
+        input.checked = !!value;
+      } else if (widget === "number") {
+        input = el("input", { type: "number", id: field.name });
+      } else if (widget === "select") {
+        input = el("select", { id: field.name });
+        (field.options || []).forEach(opt => {
+          const o = el("option", { value: typeof opt === "object" ? opt.value : opt }, [typeof opt === "object" ? opt.label : opt]);
+          if (value === (typeof opt === "object" ? opt.value : opt)) o.selected = true;
+          input.appendChild(o);
+        });
+      } else if (widget === "relation") {
+        input = el(field.multiple ? "select" : "select", { id: field.name });
+        if (field.multiple) input.setAttribute("multiple", "true");
+        // options loaded async
+        api("/api/collections/" + field.collection + "/options").then(res => {
+          (res.options || []).forEach(opt => {
+            const o = el("option", { value: opt.value }, [opt.label]);
+            const vals = Array.isArray(value) ? value : (value ? [value] : []);
+            if (vals.includes(opt.value)) o.selected = true;
+            input.appendChild(o);
+          });
+        }).catch(() => {});
+      } else if (widget === "image") {
+        input = el("input", { type: "text", id: field.name });
+        const fileInput = el("input", { type: "file", accept: "image/*" });
+        fileInput.style.marginTop = ".35rem";
+        fileInput.addEventListener("change", async () => {
+          if (!fileInput.files.length) return;
+          const fd = new FormData();
+          fd.append("file", fileInput.files[0]);
+          try {
+            const res = await fetch(API_BASE + "/api/media/upload", { method: "POST", credentials: "include", body: fd });
+            if (!res.ok) throw new Error(await res.text());
+            const json = await res.json();
+            input.value = json.path;
+            onChange(field.name, json.path);
+          } catch (e) { alert(e.message); }
+        });
+        // return a wrapper
+        const wrap = el("div");
+        wrap.appendChild(input);
+        wrap.appendChild(fileInput);
+        input._wrapper = wrap;
+        return wrap;
+      } else {
+        input = el("input", { type: widget === "datetime" ? "datetime-local" : "text", id: field.name });
+      }
+      if (widget !== "boolean" && widget !== "relation") input.value = value == null ? "" : value;
+      if (widget === "list") {
+        input = el("textarea", { id: field.name });
+        input.value = Array.isArray(value) ? value.join("\n") : (value || "");
+      }
+      if (widget !== "image") {
+        input.addEventListener("change", () => {
+          let v;
+          if (widget === "boolean") v = input.checked;
+          else if (widget === "number") v = input.value === "" ? null : Number(input.value);
+          else if (widget === "list") v = input.value.split("\n").map(s => s.trim()).filter(Boolean);
+          else if (widget === "relation" && field.multiple) v = Array.from(input.selectedOptions).map(o => o.value);
+          else v = input.value;
+          onChange(field.name, v);
+        });
+      } else {
+        input.addEventListener("change", () => { onChange(field.name, input.value); });
+      }
+      if (widget === "relation" && !field.multiple) {
+        input.addEventListener("change", () => onChange(field.name, input.value));
+      }
+      return input;
+    }
+
+    function showList() {
+      app.innerHTML = "";
+      const layout = el("div", { class: "layout" });
+      const sidebar = el("div", { class: "sidebar" });
+      sidebar.appendChild(el("h1", null, ["LUDATAM Admin"]));
+      state.collections.forEach(c => {
+        const b = el("button", null, [c.label || c.name]);
+        b.addEventListener("click", () => { state.current = c.name; state.editing = null; showList(); });
+        sidebar.appendChild(b);
+      });
+      const logout = el("button", null, ["Cerrar sesión"]);
+      logout.addEventListener("click", async () => { await api("/api/auth/logout", { method: "POST" }); showLogin(); });
+      sidebar.appendChild(logout);
+      const change = el("button", null, ["Cambiar contraseña"]);
+      change.addEventListener("click", async () => {
+        const current = prompt("Contraseña actual:");
+        const next = prompt("Nueva contraseña (mínimo 8 caracteres):");
+        if (!current || !next) return;
+        try {
+          await api("/api/auth/change-password", { method: "POST", body: JSON.stringify({ current_password: current, new_password: next }) });
+          alert("Contraseña actualizada.");
+        } catch (e) { alert(e.message); }
+      });
+      sidebar.appendChild(change);
+      layout.appendChild(sidebar);
+
+      const main = el("div", { class: "main" });
+      const col = state.collections.find(c => c.name === state.current) || state.collections[0];
+      if (!state.current && state.collections.length) state.current = state.collections[0].name;
+      const currentCol = state.collections.find(c => c.name === state.current);
+      main.appendChild(el("h2", null, [currentCol ? currentCol.label : "Colecciones"]));
+      const addBtn = el("button", { class: "primary" }, ["Nueva entrada"]);
+      addBtn.addEventListener("click", () => { state.editing = { _new: true }; showForm(); });
+      main.appendChild(addBtn);
+      const list = el("div", { class: "card" });
+      // load records
+      api("/api/collections/" + state.current).then(res => {
+        state.records = res.items || [];
+        state.records.forEach(r => {
+          const item = el("div", { class: "list-item" }, [r.title || r.id]);
+          item.addEventListener("click", () => { state.editing = r; showForm(); });
+          list.appendChild(item);
+        });
+        if (!state.records.length) list.appendChild(el("div", { class: "notice" }, ["No hay registros."]));
+      }).catch(e => { list.appendChild(el("div", { class: "notice error" }, [e.message])); });
+      main.appendChild(list);
+      layout.appendChild(main);
+      app.appendChild(layout);
+    }
+
+    function showForm() {
+      app.innerHTML = "";
+      const layout = el("div", { class: "layout" });
+      const sidebar = el("div", { class: "sidebar" });
+      sidebar.appendChild(el("h1", null, ["LUDATAM Admin"]));
+      const back = el("button", null, ["← Volver"]);
+      back.addEventListener("click", () => { state.editing = null; showList(); });
+      sidebar.appendChild(back);
+      layout.appendChild(sidebar);
+
+      const main = el("div", { class: "main" });
+      const col = state.collections.find(c => c.name === state.current);
+      const isNew = state.editing && state.editing._new;
+      main.appendChild(el("h2", null, [isNew ? "Nueva entrada" : "Editar entrada"]));
+      const card = el("div", { class: "card" });
+      const data = isNew ? {} : Object.assign({}, state.editing.data || {});
+      if (!isNew && state.editing) data._body = state.editing.body || "";
+      const bodyField = (col.fields || []).find(f => f.name === "body");
+      // form
+      const form = el("form");
+      col.fields.forEach(field => {
+        if (field.name === "body") return;
+        const val = data[field.name];
+        const wrap = el("div");
+        wrap.appendChild(el("label", null, [field.label || field.name + (field.required ? " *" : "")]));
+        const input = fieldInput(field, val, (name, v) => { data[name] = v; });
+        wrap.appendChild(input);
+        if (field.hint) wrap.appendChild(el("small", null, [field.hint]));
+        form.appendChild(wrap);
+      });
+      // body
+      if (bodyField) {
+        const wrap = el("div");
+        wrap.appendChild(el("label", null, ["Cuerpo"]));
+        const ta = el("textarea", { id: "body" });
+        ta.value = data._body || "";
+        ta.addEventListener("change", () => { data._body = ta.value; });
+        wrap.appendChild(ta);
+        form.appendChild(wrap);
+      }
+      const row = el("div", { class: "row" });
+      const saveBtn = el("button", { type: "submit", class: "primary" }, ["Guardar"]);
+      row.appendChild(saveBtn);
+      if (!isNew) {
+        const delBtn = el("button", { type: "button", class: "danger" }, ["Eliminar"]);
+        delBtn.addEventListener("click", async () => {
+          if (!confirm("¿Eliminar este registro?")) return;
+          try {
+            await api("/api/collections/" + state.current + "/" + encodeURIComponent(state.editing.id), { method: "DELETE" });
+            state.editing = null;
+            showList();
+          } catch (e) { alert(e.message); }
+        });
+        row.appendChild(delBtn);
+      }
+      form.appendChild(row);
+      form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const payload = { data: data, body: data._body || "" };
+        // remove helper
+        delete payload.data._body;
+        try {
+          if (isNew) await api("/api/collections/" + state.current, { method: "POST", body: JSON.stringify(payload) });
+          else await api("/api/collections/" + state.current + "/" + encodeURIComponent(state.editing.id), { method: "PUT", body: JSON.stringify(payload) });
+          state.editing = null;
+          showList();
+        } catch (e) { alert(e.message); }
+      });
+      card.appendChild(form);
+      main.appendChild(card);
+      layout.appendChild(main);
+      app.appendChild(layout);
+    }
+
+    function showChangePassword() {
+      app.innerHTML = "";
+      const box = el("div", { class: "login" });
+      box.appendChild(el("h1", null, ["Cambiar contraseña"]));
+      const cur = el("input", { type: "password", id: "cur" });
+      const nw = el("input", { type: "password", id: "nw" });
+      box.appendChild(el("label", { for: "cur" }, ["Contraseña actual"]));
+      box.appendChild(cur);
+      box.appendChild(el("label", { for: "nw" }, ["Nueva contraseña"]));
+      box.appendChild(nw);
+      const btn = el("button", { class: "primary" }, ["Actualizar"]);
+      btn.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        try {
+          await api("/api/auth/change-password", { method: "POST", body: JSON.stringify({ current_password: cur.value, new_password: nw.value }) });
+          alert("Contraseña actualizada. Inicia sesión nuevamente.");
+          await api("/api/auth/logout", { method: "POST" });
+          showLogin();
+        } catch (e) { alert(e.message); }
+      });
+      box.appendChild(btn);
+      app.appendChild(box);
+    }
+    async function init() {
+      const authed = await checkAuth();
+      if (!authed) { showLogin(); return; }
+      try {
+        const me = await api("/api/auth/me");
+        if (me.must_change_password) { showChangePassword(); return; }
+      } catch (e) {}
+      await loadSchema();
+      if (!state.current && state.collections.length) state.current = state.collections[0].name;
+      showList();
+    }
+
+    init();
+  </script>
 </body>
 </html>

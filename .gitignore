@@ -13,6 +13,9 @@ __pycache__/
 admin/local-auth.json
 admin/local-auth.json.bak
 
+# Base de datos y sincronizacion local
+data/
+
 # Temporales
 *.tmp
 *.log

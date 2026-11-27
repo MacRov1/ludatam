@@ -31,7 +31,7 @@ sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 ROOT = Path(__file__).resolve().parent.parent
 PUBLISH_DIR = ROOT / ".publish"
 INSTANCE_LOCK = PUBLISH_DIR / "admin.lock"
-PORTS = (8000, 8001, 8081)
+PORTS = (8000, 8001)
 
 SERVICES = [
     {
@@ -47,14 +47,8 @@ SERVICES = [
         "command": None,
     },
     {
-        "name": "decap",
-        "markers": ("decap-server",),
-        "port": 8081,
-        "command": None,
-    },
-    {
-        "name": "gateway",
-        "markers": ("admin_gateway", "admin_gateway:app"),
+        "name": "admin",
+        "markers": ("admin_main", "admin_main:app"),
         "port": 8000,
         "command": None,
     },
@@ -67,8 +61,7 @@ def _service_commands() -> dict[str, list[str]]:
     return {
         "publicador": [python, "scripts/publish_site.py"],
         "sitio": [python, "scripts/serve_site.py", "--host", "127.0.0.1", "--port", "8001"],
-        "decap": [npx, "decap-server"],
-        "gateway": [python, "-m", "uvicorn", "backend.admin_gateway:app", "--host", "127.0.0.1", "--port", "8000"],
+        "admin": [python, "-m", "uvicorn", "backend.admin_main:app", "--host", "127.0.0.1", "--port", "8000"],
     }
 
 
