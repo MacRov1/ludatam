@@ -15,7 +15,7 @@ links:
 - https://example.com/la-ultima-estacion
 provisional: true
 demo: true
-estado_editorial: historico
+estado_editorial: pendiente
 fuente_nombre: ''
 fuente_url: https://example.com
 observaciones_editoriales: Registro ficticio creado exclusivamente para probar el
