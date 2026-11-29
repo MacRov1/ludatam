@@ -153,7 +153,7 @@
           const fd = new FormData();
           fd.append("file", fileInput.files[0]);
           try {
-            const res = await fetch(API_BASE + "/api/media/upload", { method: "POST", credentials: "include", body: fd });
+            const res = await fetch(API_BASE + "/api/media/upload", { method: "POST", credentials: "include", headers: { "X-CSRF-Token": getCookie("ludatam_csrf") }, body: fd });
             if (!res.ok) throw new Error(await res.text());
             const json = await res.json();
             input.value = json.path;
