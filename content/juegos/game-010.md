@@ -10,8 +10,8 @@ creator: prueba
 institution: prueba
 links: []
 provisional: false
-demo: true
-estado_editorial: pendiente
+demo: false
+estado_editorial: confirmado
 fuente_nombre: ''
 fuente_url: ''
 fecha_verificacion: ''
