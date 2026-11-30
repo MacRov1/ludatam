@@ -5,12 +5,12 @@ edition: ed-2025
 category: mesa
 description: prueba
 rules: prueba
-image: /assets/images/01-Isologotipo-2.jpg
+image: ''
 creator: prueba
 institution: prueba
 links: []
-provisional: false
-demo: true
+provisional: true
+demo: false
 estado_editorial: confirmado
 fuente_nombre: ''
 fuente_url: ''
