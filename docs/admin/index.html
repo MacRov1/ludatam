@@ -117,11 +117,13 @@
 
     function fieldInput(field, value, onChange) {
       const widget = field.widget || "string";
+      if (value == null && field.default != null) value = field.default;
       let input;
       if (widget === "text" || widget === "markdown") {
         input = el("textarea", { id: field.name });
       } else if (widget === "boolean") {
         input = el("input", { type: "checkbox", id: field.name });
+        if (value == null && field.default != null) value = field.default;
         input.checked = !!value;
       } else if (widget === "number") {
         input = el("input", { type: "number", id: field.name });
@@ -169,6 +171,7 @@
       } else {
         input = el("input", { type: widget === "datetime" ? "datetime-local" : "text", id: field.name });
       }
+      if (value == null && field.default != null) value = field.default;
       if (widget !== "boolean" && widget !== "relation") input.value = value == null ? "" : value;
       if (widget === "list") {
         input = el("textarea", { id: field.name });
@@ -301,9 +304,18 @@
       form.appendChild(row);
       form.addEventListener("submit", async (ev) => {
         ev.preventDefault();
-        const payload = { data: data, body: data._body || "" };
-        // remove helper
-        delete payload.data._body;
+        const fresh = {};
+        col.fields.forEach(field => {
+          if (field.name === "body") return;
+          const input = document.getElementById(field.name);
+          if (!input) return;
+          if (field.widget === "boolean") fresh[field.name] = input.checked;
+          else if (field.widget === "number") fresh[field.name] = input.value === "" ? null : Number(input.value);
+          else if (field.widget === "list") fresh[field.name] = input.value.split("\\n").map(s => s.trim()).filter(Boolean);
+          else if (field.widget === "relation" && field.multiple) fresh[field.name] = Array.from(input.selectedOptions).map(o => o.value);
+          else fresh[field.name] = input.value;
+        });
+        const payload = { data: fresh, body: (document.getElementById("body") ? document.getElementById("body").value : (data._body || "")) };
         try {
           if (isNew) await api("/api/collections/" + state.current, { method: "POST", body: JSON.stringify(payload) });
           else await api("/api/collections/" + state.current + "/" + encodeURIComponent(state.editing.id), { method: "PUT", body: JSON.stringify(payload) });
