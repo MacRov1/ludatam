@@ -9,9 +9,9 @@ image: ''
 creator: prueba
 institution: prueba
 links: []
-provisional: true
-demo: false
-estado_editorial: historico
+provisional: false
+demo: true
+estado_editorial: pendiente
 fuente_nombre: ''
 fuente_url: ''
 fecha_verificacion: ''
