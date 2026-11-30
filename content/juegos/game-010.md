@@ -11,7 +11,7 @@ institution: prueba
 links: []
 provisional: true
 demo: false
-estado_editorial: confirmado
+estado_editorial: historico
 fuente_nombre: ''
 fuente_url: ''
 fecha_verificacion: ''
