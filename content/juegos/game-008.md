@@ -8,7 +8,7 @@ creator: prueb
 institution: prueba
 provisional: true
 demo: true
-image: /assets/images/01-Isologotipo.jpg
+image: /assets/images/01-Isologotipo-1.jpg
 edition: ed-2027
-estado_editorial: confirmado
+estado_editorial: historico
 ---
